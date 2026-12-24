@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#176b55">
+<title>English For You by Teacher Le Chuenouxiong</title>
+<style>
+:root{--green:#176b55;--mint:#e7f5ef;--yellow:#ffd66b;--ink:#20312c;--muted:#6c7c76;--paper:#fbfdfb;--line:#dce9e2;--white:#fff;--red:#c84e4e}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(120deg,#135b49,#24866a);color:white;padding:22px max(18px,calc((100% - 1120px)/2));}
+.brand{display:flex;align-items:center;gap:13px}.duck{font-size:42px;background:#ffffff20;border-radius:16px;padding:7px}.brand h1{font-size:clamp(21px,4vw,30px);margin:0}.brand p{margin:3px 0 0;color:#d8f3e7;font-size:13px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}nav button,.btn{border:0;border-radius:12px;padding:10px 14px;background:white;color:var(--green);font-weight:700;cursor:pointer}nav button.active,.btn.primary{background:var(--yellow);color:#42340b}button:disabled{opacity:.45;cursor:not-allowed}
+main{max-width:1120px;margin:22px auto;padding:0 16px 50px}.hero{background:var(--mint);border:1px solid var(--line);border-radius:22px;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.hero h2{margin:0 0 5px;font-size:25px}.muted{color:var(--muted)}.stats{display:flex;gap:10px;flex-wrap:wrap}.stat{background:white;border:1px solid var(--line);padding:10px 14px;border-radius:14px;min-width:100px}.stat b{display:block;font-size:22px;color:var(--green)}
+h2.section{font-size:21px;margin:26px 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:0 3px 12px #173d2b08}.theme{cursor:pointer;transition:.15s}.theme:hover{transform:translateY(-2px);border-color:#78b99e}.theme .emoji{font-size:35px}.theme h3{margin:5px 0}.small{font-size:13px;color:var(--muted)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}.toolbar select,.toolbar input,input,textarea{border:1px solid var(--line);border-radius:10px;padding:10px;background:white;color:var(--ink);font:inherit}
+.word-card{text-align:center;max-width:560px;margin:15px auto;padding:22px}.picture{font-size:92px;background:#f2faf5;border-radius:20px;padding:15px;margin:8px auto;width:160px}.word{font-size:34px;font-weight:800;color:var(--green);margin:5px}.lao{font-size:22px}.actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}.btn{background:#edf6f1;color:var(--green);border:1px solid var(--line)}.btn.primary{border:0}.feedback{padding:10px;border-radius:12px;background:#f3f7f4;margin-top:12px}.progress{height:9px;background:#e6eee9;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:#22966e;width:0}
+.option{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;cursor:pointer;font-weight:650}.option:hover{border-color:var(--green);background:#f3faf6}
+.option-row{display:flex;align-items:stretch;gap:7px;margin:8px 0}.option-row .option{margin:0;flex:1}.audio-option{min-width:48px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:20px;cursor:pointer}.audio-option:active{background:#eaf6f0}
+.stage-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stage{border:1px solid var(--line);border-radius:13px;background:white;padding:10px 7px;text-align:center;cursor:pointer;min-height:76px;display:flex;flex-direction:column;justify-content:center;gap:4px}.stage b{font-size:clamp(11px,2.8vw,14px);line-height:1.2}.stage .small{font-size:11px;line-height:1.2}.stage.locked{opacity:.5;cursor:not-allowed}.stage b{display:block;color:var(--green)}.hide{display:none!important}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:13px}
+@media(max-width:600px){header{padding:17px}.hero{padding:16px}.stat{flex:1}.word-card{padding:15px}.picture{font-size:76px;width:135px}}
+</style></head>
+<body>
+<header>
+ <div class="brand"><div class="duck">🦆</div><div><h1>English For You</h1><p>by Teacher Le Chuenouxiong · Learn • Listen • Speak • Play</p></div></div>
+ <nav><button class="active" data-page="home">Home</button><button data-page="practice">Practice</button><button data-page="custom">My Vocabulary</button><button data-page="progress">My Progress</button></nav>
+</header>
+<main>
+<section id="home">
+ <div class="hero"><div><h2>Welcome to English For You!</h2><div class="muted">Build your vocabulary one word at a time.</div><div class="small">Choose a topic, listen, speak, and practise through 9 fun stages.</div></div><div class="stats"><div class="stat"><b>24</b><span class="small">Topics</span></div><div class="stat"><b>480+</b><span class="small">Words</span></div><div class="stat"><b>9</b><span class="small">Stages</span></div></div></div>
+ <h2 class="section">Choose a vocabulary topic</h2><div id="themes" class="grid"></div>
+</section>
+<section id="practice" class="hide">
+ <button class="btn" onclick="go('home')">← All topics</button><div class="toolbar" style="margin-top:12px"><label class="small">Switch topic instantly<br><select id="topicSwitcher" onchange="openTheme(Number(this.value))"></select></label></div><div class="hero" style="margin-top:12px"><div><h2 id="topicTitle">Topic</h2><div id="topicInfo" class="muted"></div></div><div><label class="small">Difficulty<br><select id="difficulty">
+<option value="Beginner">Beginner – Easy</option>
+<option value="Intermediate">Intermediate – Medium</option>
+<option value="Challenge">Challenge – Hard</option>
+</select><div id="difficultyHelp" class="small">Pictures, Lao meanings and fewer choices.</div></label></div></div>
+ <h2 class="section" id="stageHeading">Choose a stage</h2><div id="stages" class="stage-list"></div>
+ <div id="activity" class="card word-card hide"></div>
+</section>
+<section id="custom" class="hide">
+ <h2 class="section">Create your own vocabulary sets</h2><div class="card">
+ <p class="muted">Create a named group, add words to it, then press Practise to use all 9 stages.</p>
+ <div class="toolbar"><input id="newSetName" placeholder="Vocabulary set name (e.g. Unit 1)"><button class="btn primary" onclick="createVocabularySet()">Create set</button></div>
+ <div id="setEditor" class="hide">
+  <h3 id="activeSetTitle">Selected set</h3>
+  <div class="toolbar"><input id="newEn" placeholder="English word"><input id="newLao" placeholder="Lao translation"><input id="newEmoji" placeholder="Picture emoji" maxlength="4" style="width:100px"><button class="btn primary" onclick="addWord()">Add word</button></div>
+  <div id="customList" class="small"></div>
+ </div>
+ <h3 style="margin-top:20px">My vocabulary groups</h3><div id="customSetsList" class="grid"></div>
+ </div>
+</section>
+<section id="progress" class="hide">
+ <h2 class="section">My Progress</h2><div class="grid" id="progressStats"></div>
+ <div class="card" style="margin-top:14px"><h3>Words to review</h3><div id="reviewWords" class="muted">No review words yet.</div><div class="actions"><button class="btn" onclick="exportData()">Export my progress</button><label class="btn">Import progress<input type="file" accept="application/json" onchange="importData(event)" hidden></label></div></div>
+</section>
+</main><footer>English For You by Teacher Le Chuenouxiong · Your progress is saved on this device.</footer>
+<script>
+const themes = [
+["Letters","ตัวอักษร","🔤","A|ເອ|🔤;B|ບີ|🔤;C|ຊີ|🔤;D|ດີ|🔤;E|ອີ|🔤;F|ເອັຟ|🔤;G|ຈີ|🔤;H|ເອຊ|🔤;I|ໄອ|🔤;J|ເຈ|🔤;K|ເຄ|🔤;L|ເອວ|🔤;M|ເອັມ|🔤;N|ເອັນ|🔤;O|ໂອ|🔤;P|ພີ|🔤;Q|ຄິວ|🔤;R|ອາ|🔤;S|ເອັສ|🔤;T|ທີ|🔤;U|ຢູ|🔤;V|ວີ|🔤;W|ດັບເບິນຢູ|🔤;X|ເອັກສ໌|🔤;Y|ວາຍ|🔤;Z|ເຊັດ|🔤"],
+["Common Verbs","ຄຳກິລິຍາທີ່ໃຊ້ບ່ອຍ","🏃","be|ເປັນ / ຢູ່ / ຄື|🧍;have|ມີ|🎒;do|ເຮັດ|🛠️;say|ເວົ້າ|🗣️;go|ໄປ|🚶;get|ໄດ້ຮັບ|📦;make|ເຮັດ / ສ້າງ|🔨;know|ຮູ້|💡;think|ຄິດ|🤔;take|ເອົາ|🤲;see|ເຫັນ|👀;come|ມາ|➡️;want|ຕ້ອງການ|🙋;look|ເບິ່ງ|👁️;use|ໃຊ້|🧰;find|ຊອກຫາ|🔎;give|ໃຫ້|🎁;tell|ບອກ|💬;work|ເຮັດວຽກ|💼;call|ໂທຫາ|📞;try|ພະຍາຍາມ|💪;ask|ຖາມ|❓;need|ຈຳເປັນຕ້ອງການ|🧩;feel|ຮູ້ສຶກ|❤️;become|ກາຍເປັນ|🌱;leave|ອອກໄປ / ຈາກໄປ|🚪;put|ວາງ|📍;mean|ໝາຍຄວາມວ່າ|📝;keep|ເກັບຮັກສາ|🗃️;let|ອະນຸຍາດ|🟢;begin|ເລີ່ມຕົ້ນ|▶️;help|ຊ່ວຍເຫຼືອ|🤝;talk|ສົນທະນາ|💬;turn|ຫັນ / ປ່ຽນ|🔄;start|ເລີ່ມ|🚀"],
+["Numbers","ຕົວເລກ","🔢","one|ໜຶ່ງ|1️⃣;two|ສອງ|2️⃣;three|ສາມ|3️⃣;four|ສີ່|4️⃣;five|ຫ້າ|5️⃣;six|ຫົກ|6️⃣;seven|ເຈັດ|7️⃣;eight|ແປດ|8️⃣;nine|ເກົ້າ|9️⃣;ten|ສິບ|🔟;eleven|ສິບເອັດ|🔢;twelve|ສິບສອງ|🔢;thirteen|ສິບສາມ|🔢;fourteen|ສິບສີ່|🔢;fifteen|ສິບຫ້າ|🔢;sixteen|ສິບຫົກ|🔢;seventeen|ສິບເຈັດ|🔢;eighteen|ສິບແປດ|🔢;nineteen|ສິບເກົ້າ|🔢;twenty|ຊາວ|🔢"],
+["Colour and Shape","ສີ ແລະ ຮູບຊົງ","🎨","red|ສີແດງ|🔴;blue|ສີຟ້າ|🔵;yellow|ສີເຫຼືອງ|🟡;green|ສີຂຽວ|🟢;black|ສີດຳ|⚫;white|ສີຂາວ|⚪;orange|ສີສົ້ມ|🟠;pink|ສີບົວ|🩷;purple|ສີມ່ວງ|🟣;brown|ສີນ້ຳຕານ|🟤;circle|ວົງມົນ|⭕;square|ສີ່ຫຼ່ຽມ|🟦;triangle|ສາມຫຼ່ຽມ|🔺;rectangle|ສີ່ຫຼ່ຽມຜືນຜ້າ|▭;star|ດາວ|⭐;heart|ຮູບຫົວໃຈ|❤️;oval|ຮູບໄຂ່|🥚;diamond|ຮູບເພັດ|💎;grey|ສີເທົາ|🩶;gold|ສີທອງ|🥇"],
+["Fruits and Vegetables","ໝາກໄມ້ ແລະ ຜັກ","🍎","apple|ໝາກແອັບເປິ້ນ|🍎;banana|ໝາກກ້ວຍ|🍌;orange|ໝາກກ້ຽງ|🍊;mango|ໝາກມ່ວງ|🥭;grape|ໝາກລະແຊັງ|🍇;watermelon|ໝາກໂມ|🍉;pineapple|ໝາກນັດ|🍍;papaya|ໝາກຫຸ່ງ|🥭;lemon|ໝາກນາວ|🍋;strawberry|ໝາກສະຕໍເບີຣີ|🍓;carrot|ຫົວກາຣົດ|🥕;potato|ມັນຝຣັ່ງ|🥔;tomato|ໝາກເລັ່ນ|🍅;onion|ຜັກບົ່ວ|🧅;cabbage|ຜັກກະລ່ຳ|🥬;cucumber|ໝາກແຕງ|🥒;corn|ສາລີ|🌽;pumpkin|ໝາກອຶ|🎃;eggplant|ໝາກເຂືອ|🍆;garlic|ກະທຽມ|🧄"],
+["Farm Animals","ສັດໃນຟາມ","🐄","cow|ງົວ|🐄;buffalo|ຄວາຍ|🐃;horse|ມ້າ|🐎;pig|ໝູ|🐖;goat|ແບ້|🐐;sheep|ແກະ|🐑;chicken|ໄກ່|🐔;rooster|ໄກ່ໂຕຜູ້|🐓;duck|ເປັດ|🦆;goose|ຫ່ານ|🪿;rabbit|ກະຕ່າຍ|🐇;dog|ໝາ|🐕;cat|ແມວ|🐈;donkey|ລາ|🫏;turkey|ໄກ່ງວງ|🦃;calf|ລູກງົວ|🐄;lamb|ລູກແກະ|🐑;puppy|ລູກໝາ|🐶;kitten|ລູກແມວ|🐱;mouse|ໜູ|🐭"],
+["Wild Animals","ສັດປ່າ","🦁","lion|ສິງໂຕ|🦁;tiger|ເສືອ|🐅;elephant|ຊ້າງ|🐘;monkey|ລິງ|🐒;giraffe|ຢີຣາຟ|🦒;zebra|ມ້າລາຍ|🦓;bear|ໝີ|🐻;wolf|ໝາປ່າ|🐺;fox|ໝາຈອກ|🦊;deer|ກວາງ|🦌;snake|ງູ|🐍;crocodile|ແຂ້|🐊;snake|ງູ|🐍;kangaroo|ຈິງໂຈ້|🦘;panda|ແພນດາ|🐼;hippo|ຮິບໂປ|🦛;rhino|ແຮດ|🦏;leopard|ເສືອດາວ|🐆;squirrel|ກະຮອກ|🐿️;bat|ຄ້າງຄາວ|🦇;gorilla|ກໍຣິລາ|🦍"],
+["Sea Animals","ສັດທະເລ","🐬","fish|ປາ|🐟;shark|ປາສະຫຼາມ|🦈;whale|ປາວານ|🐋;dolphin|ໂລມາ|🐬;octopus|ປາຫມຶກສາຍ|🐙;squid|ປາຫມຶກ|🦑;crab|ປູ|🦀;lobster|ກຸ້ງມັງກອນ|🦞;shrimp|ກຸ້ງ|🦐;jellyfish|ແມງກະພຸນ|🪼;seahorse|ມ້ານ້ຳ|🐠;starfish|ປາດາວ|⭐;turtle|ເຕົ່າ|🐢;seal|ແມວນ້ຳ|🦭;clam|ຫອຍກາບ|🐚;oyster|ຫອຍນາງລົມ|🦪;eel|ປາໄຫຼ|🐟;sardine|ປາຊາດີນ|🐟;coral|ປະກາລັງ|🪸;pelican|ນົກກະທຸງ|🦤"],
+["Arctic Animals","ສັດເຂດຂົ້ວໂລກ","🐧","polar bear|ໝີຂົ້ວໂລກ|🐻‍❄️;penguin|ເພນກວິນ|🐧;arctic fox|ໝາຈອກຂົ້ວໂລກ|🦊;reindeer|ກວາງເຣນເດຍ|🦌;walrus|ວາລຣັສ|🦭;seal|ແມວນ້ຳ|🦭;snowy owl|ນົກເຄົ້າຫິມະ|🦉;arctic hare|ກະຕ່າຍຂົ້ວໂລກ|🐇;musk ox|ງົວມັສກ໌|🐂;beluga|ປາວານເບລູກາ|🐋;narwhal|ນາວານ|🐋;orca|ປາວານເພັດຊະຄາດ|🐳;ermine|ສະໂຕດ|🐾;lemming|ເລມມິງ|🐭;ptarmigan|ນົກພາມິແກນ|🐦;ivory gull|ນົກນາງນວນຂົ້ວໂລກ|🐦;snow bunting|ນົກສະໂນບັນຕິງ|🐦;ringed seal|ແມວນ້ຳວົງແຫວນ|🦭;greenland shark|ປາສະຫຼາມກຣີນແລນ|🦈;snowy petrel|ນົກທະເລຫິມະ|🐦"],
+["Stationery","ເຄື່ອງຂຽນ","✏️","pen|ປາກກາ|🖊️;pencil|ສໍ|✏️;eraser|ຢາງລຶບ|🩷;ruler|ໄມ້ບັນທັດ|📏;notebook|ປຶ້ມບັນທຶກ|📓;book|ປຶ້ມ|📘;sharpener|ກະເຫຼົາສໍ|🔪;marker|ປາກກາເມຈິກ|🖍️;crayon|ສີທຽນ|🖍️;scissors|ມີດຕັດ|✂️;glue|ກາວ|🧴;paper|ເຈ້ຍ|📄;folder|ແຟ້ມ|📁;schoolbag|ກະເປົານັກຮຽນ|🎒;calculator|ເຄື່ອງຄິດເລກ|🧮;stapler|ເຄື່ອງເຢັບເຈ້ຍ|📎;clip|ຄລິບໜີບເຈ້ຍ|📎;tape|ເທບກາວ|🩹;chalk|ດິນສໍຂາວ|🖍️;board|ກະດານ|🧑‍🏫"],
+["Sports","ກິລາ","⚽","football|ບານເຕະ|⚽;basketball|ບານບ້ວງ|🏀;volleyball|ບານສົ່ງ|🏐;badminton|ຕີດອກປີກໄກ່|🏸;tennis|ເທນນິສ|🎾;table tennis|ປິງປອງ|🏓;swimming|ລອຍນ້ຳ|🏊;running|ແລ່ນ|🏃;cycling|ປັ່ນລົດຖີບ|🚴;boxing|ມວຍ|🥊;karate|ຄາຣາເຕ້|🥋;golf|ກອຟ|⛳;baseball|ເບສບອນ|⚾;rugby|ຣັກບີ|🏉;hockey|ຮອກກີ|🏒;wrestling|ມວຍປ້ຳ|🤼;skiing|ສະກີ|⛷️;surfing|ໂຕ້ຄື້ນ|🏄;skating|ສະເກັດ|⛸️;archery|ຍິງທະນູ|🏹"],
+["Toys","ຂອງຫຼິ້ນ","🧸","doll|ຕຸກກະຕາ|🪆;teddy bear|ໝີຕຸກກະຕາ|🧸;ball|ບານ|⚽;kite|ວ່າວ|🪁;toy car|ລົດຂອງຫຼິ້ນ|🚗;robot|ຫຸ່ນຍົນ|🤖;puzzle|ເກມຕໍ່ຮູບ|🧩;blocks|ຕົວຕໍ່|🧱;train set|ລົດໄຟຂອງຫຼິ້ນ|🚂;yo-yo|ໂຢໂຢ|🪀;top|ລູກຂ່າງ|🌀;marbles|ໝາກແກ້ວ|🔵;jump rope|ເຊືອກໂດດ|🪢;scooter|ສະກູດເຕີ|🛴;drum|ກອງຂອງຫຼິ້ນ|🥁;toy boat|ເຮືອຂອງຫຼິ້ນ|🛶;dinosaur toy|ໄດໂນເສົາຂອງຫຼິ້ນ|🦖;puppet|ຫຸ່ນມື|🧤;slime|ສະໄລມ໌|🟢;building set|ຊຸດຕົວຕໍ່|🧩"],
+["Clothes","ເຄື່ອງນຸ່ງ","👕","shirt|ເສື້ອ|👕;T-shirt|ເສື້ອຍືດ|👕;trousers|ໂສ້ງຂາຍາວ|👖;shorts|ໂສ້ງຂາສັ້ນ|🩳;skirt|ກະໂປງ|👗;dress|ຊຸດກະໂປງ|👗;jacket|ເສື້ອກັນໜາວ|🧥;coat|ເສື້ອໂຄດ|🧥;hat|ໝວກ|🎩;cap|ໝວກແກັບ|🧢;shoes|ເກີບ|👟;socks|ຖົງຕີນ|🧦;sandals|ເກີບແຕະ|🩴;boots|ເກີບບູດ|🥾;belt|ສາຍແອວ|🪢;tie|ເນັກໄທ|👔;scarf|ຜ້າພັນຄໍ|🧣;gloves|ຖົງມື|🧤;pajamas|ຊຸດນອນ|🛌;uniform|ເຄື່ອງແບບ|🥋"],
+["Delicious Food","ອາຫານ","🍜","rice|ເຂົ້າ|🍚;noodles|ເຝີ|🍜;bread|ເຂົ້າຈີ່|🍞;egg|ໄຂ່|🥚;meat|ຊີ້ນ|🥩;chicken|ຊີ້ນໄກ່|🍗;fish|ປາ|🐟;soup|ແກງ|🥣;salad|ສະຫຼັດ|🥗;sandwich|ແຊນວິດ|🥪;pizza|ພິຊຊ່າ|🍕;hamburger|ແຮມເບີເກີ|🍔;cake|ເຄັກ|🍰;ice cream|ກະແລັມ|🍦;cheese|ເນີຍແຂງ|🧀;milk|ນົມ|🥛;juice|ນ້ຳໝາກໄມ້|🧃;tea|ຊາ|🍵;coffee|ກາເຟ|☕;cookie|ຄຸກກີ|🍪"],
+["Household Articles","ເຄື່ອງໃຊ້ໃນບ້ານ","🏠","table|ໂຕະ|🪑;chair|ຕັ່ງ|🪑;bed|ຕຽງ|🛏️;sofa|ໂຊຟາ|🛋️;door|ປະຕູ|🚪;window|ປ່ອງຢ້ຽມ|🪟;lamp|ໂຄມໄຟ|💡;fan|ພັດລົມ|🪭;television|ໂທລະພາບ|📺;refrigerator|ຕູ້ເຢັນ|🧊;washing machine|ເຄື່ອງຊັກຜ້າ|🧺;clock|ໂມງ|🕒;mirror|ແວ່ນແຍງ|🪞;cup|ຈອກ|☕;plate|ຈານ|🍽️;spoon|ບ່ວງ|🥄;fork|ສ້ອມ|🍴;knife|ມີດ|🔪;broom|ໄມ້ກວາດ|🧹;bucket|ຄຸ|🪣"],
+["Transportation","ຍານພາຫະນະ","🚗","car|ລົດໃຫຍ່|🚗;bus|ລົດເມ|🚌;truck|ລົດບັນທຸກ|🚚;motorcycle|ລົດຈັກ|🏍️;bicycle|ລົດຖີບ|🚲;train|ລົດໄຟ|🚆;airplane|ເຮືອບິນ|✈️;helicopter|ເຮລິຄອບເຕີ|🚁;boat|ເຮືອ|🚤;ship|ເຮືອໃຫຍ່|🚢;taxi|ລົດແທັກຊີ|🚕;van|ລົດຕູ້|🚐;ambulance|ລົດສຸກເສີນ|🚑;fire truck|ລົດດັບເພີງ|🚒;tractor|ລົດໄຖ|🚜;scooter|ລົດສະກູດເຕີ|🛵;subway|ລົດໄຟໃຕ້ດິນ|🚇;canoe|ເຮືອພາຍ|🛶;rocket|ຈະຫຼວດ|🚀;hot-air balloon|ປູມເປົ້າລົມຮ້ອນ|🎈"],
+["Family","ຄອບຄົວ","👨‍👩‍👧","father|ພໍ່|👨;mother|ແມ່|👩;parents|ພໍ່ແມ່|👨‍👩;son|ລູກຊາຍ|👦;daughter|ລູກສາວ|👧;brother|ອ້າຍ/ນ້ອງຊາຍ|👦;sister|ເອື້ອຍ/ນ້ອງສາວ|👧;grandfather|ປູ່/ຕາ|👴;grandmother|ຍ່າ/ຍາຍ|👵;grandparents|ປູ່ຍ່າຕາຍາຍ|👵;uncle|ລຸງ/ອາ|👨;aunt|ປ້າ/ນ້າ|👩;cousin|ລູກພີ່ລູກນ້ອງ|🧒;husband|ຜົວ|🤵;wife|ເມຍ|👰;baby|ເດັກນ້ອຍ|👶;nephew|ຫຼານຊາຍ|👦;niece|ຫຼານສາວ|👧;grandson|ຫຼານຊາຍ (ລູກຂອງລູກ)|👦;granddaughter|ຫຼານສາວ (ລູກຂອງລູກ)|👧"],
+["Self Recognition","ການຮູ້ຈັກຕົນເອງ","🙂","name|ຊື່|🏷️;age|ອາຍຸ|🎂;birthday|ວັນເກີດ|🎉;address|ທີ່ຢູ່|🏠;country|ປະເທດ|🌍;village|ບ້ານ|🏡;city|ເມືອງ|🏙️;school|ໂຮງຮຽນ|🏫;student|ນັກຮຽນ|🎒;teacher|ຄູ|🧑‍🏫;friend|ໝູ່|🧑‍🤝‍🧑;hobby|ງານອະດິເລກ|🎨;favourite|ທີ່ມັກ|❤️;phone number|ເບີໂທ|📱;language|ພາສາ|🗣️;nationality|ສັນຊາດ|🪪;happy|ມີຄວາມສຸກ|😊;sad|ເສົ້າ|😢;tall|ສູງ|📏;short|ເຕ້ຍ/ສັ້ນ|↕️"],
+["Jobs","ອາຊີບ","👩‍⚕️","teacher|ຄູ|🧑‍🏫;doctor|ໝໍ|🧑‍⚕️;nurse|ພະຍາບານ|👩‍⚕️;police officer|ຕຳຫຼວດ|👮;farmer|ຊາວນາ|👨‍🌾;driver|ຄົນຂັບລົດ|🚕;cook|ພໍ່ຄົວ|👨‍🍳;chef|ຫົວໜ້າພໍ່ຄົວ|👨‍🍳;pilot|ນັກບິນ|👨‍✈️;engineer|ວິສະວະກອນ|👷;worker|ກຳມະກອນ|👷;banker|ພະນັກງານທະນາຄານ|🏦;shopkeeper|ຄົນຂາຍຂອງ|🛍️;singer|ນັກຮ້ອງ|🎤;actor|ນັກສະແດງ|🎭;artist|ຈິດຕະກອນ|🎨;dentist|ໝໍແຂ້ວ|🦷;firefighter|ພະນັກງານດັບເພີງ|🧑‍🚒;tailor|ຊ່າງຕັດຫຍິບ|🧵;soldier|ທະຫານ|🪖"],
+["Antonyms","ຄຳກົງກັນຂ້າມ","↔️","big|ໃຫຍ່|🐘;small|ນ້ອຍ|🐭;hot|ຮ້ອນ|🔥;cold|ໜາວ|🧊;tall|ສູງ|🦒;short|ເຕ້ຍ/ສັ້ນ|📏;fast|ໄວ|⚡;slow|ຊ້າ|🐢;happy|ມີຄວາມສຸກ|😊;sad|ເສົ້າ|😢;old|ເກົ່າ/ແກ່|👴;new|ໃໝ່|✨;young|ໜຸ່ມ/ສາວ|🧒;rich|ລວຍ|💰;poor|ທຸກຍາກ|🪙;clean|ສະອາດ|🧼;dirty|ເປື້ອນ|🟤;open|ເປີດ|🚪;closed|ປິດ|🔒;strong|ແຂງແຮງ|💪"],
+["In the Garden","ໃນສວນ","🌻","flower|ດອກໄມ້|🌸;tree|ຕົ້ນໄມ້|🌳;grass|ຫຍ້າ|🌱;leaf|ໃບໄມ້|🍃;seed|ແກ່ນ|🌰;soil|ດິນ|🟫;pot|ກະຖາງ|🪴;watering can|ບົວຫົດນ້ຳ|🚿;shovel|ຊ້ວນ|🪏;spade|ຈົກ|🪏;rake|ຄາດ|🧹;hose|ສາຍຢາງຫົດນ້ຳ|🚿;fence|ຮົ້ວ|🚧;bench|ຕັ່ງຍາວ|🪑;butterfly|ຜີເສື້ອ|🦋;bee|ເຜິ້ງ|🐝;ant|ມົດ|🐜;worm|ແມ່ທ້ອງ|🪱;snail|ຫອຍທາກ|🐌;mushroom|ເຫັດ|🍄"],
+["Weather and Seasons","ອາກາດ ແລະ ລະດູການ","🌦️","sunny|ແດດອອກ|☀️;rainy|ຝົນຕົກ|🌧️;cloudy|ມີເມກ|☁️;windy|ລົມແຮງ|🌬️;stormy|ພາຍຸ|⛈️;snowy|ຫິມະຕົກ|🌨️;foggy|ໝອກລົງ|🌫️;hot|ຮ້ອນ|🔥;cold|ໜາວ|🥶;warm|ອົບອຸ່ນ|🌤️;cool|ເຢັນ|🍃;spring|ລະດູບານໃໝ່|🌷;summer|ລະດູຮ້ອນ|☀️;autumn|ລະດູໃບໄມ້ຫຼົ່ນ|🍂;winter|ລະດູໜາວ|❄️;rainbow|ຮຸ້ງ|🌈;thunder|ຟ້າຮ້ອງ|🌩️;lightning|ຟ້າແມບ|⚡;temperature|ອຸນຫະພູມ|🌡️;weather|ສະພາບອາກາດ|🌤️"],
+["The Days","ວັນຕ່າງໆ","📅","Monday|ວັນຈັນ|📅;Tuesday|ວັນອັງຄານ|📅;Wednesday|ວັນພຸດ|📅;Thursday|ວັນພະຫັດ|📅;Friday|ວັນສຸກ|📅;Saturday|ວັນເສົາ|📅;Sunday|ວັນອາທິດ|📅;weekday|ມື້ເຮັດວຽກ|🗓️;weekend|ທ້າຍອາທິດ|🏖️;day|ມື້|☀️;week|ອາທິດ|📆;today|ມື້ນີ້|📍;tomorrow|ມື້ອື່ນ|➡️;yesterday|ມື້ວານ|⬅️;morning|ຕອນເຊົ້າ|🌅;afternoon|ຕອນບ່າຍ|🌞;evening|ຕອນແລງ|🌇;night|ກາງຄືນ|🌙;date|ວັນທີ|📆;calendar|ປະຕິທິນ|🗓️"],
+["Festivals","ເທດສະການ","🎉","New Year|ປີໃໝ່|🎆;Lao New Year|ບຸນປີໃໝ່ລາວ|💦;Christmas|ຄຣິດສະມາດ|🎄;Halloween|ຮາໂລວີນ|🎃;birthday|ວັນເກີດ|🎂;wedding|ງານແຕ່ງດອງ|💍;festival|ເທດສະການ|🎉;parade|ຂະບວນແຫ່|🥁;fireworks|ດອກໄມ້ໄຟ|🎆;lantern|ໂຄມໄຟ|🏮;costume|ເຄື່ອງແຕ່ງກາຍ|🥻;gift|ຂອງຂວັນ|🎁;celebration|ການສະຫຼອງ|🥳;music|ດົນຕີ|🎵;dance|ການເຕັ້ນ|💃;feast|ງານລ້ຽງ|🍲;decoration|ເຄື່ອງປະດັບ|🎊;invitation|ບັດເຊີນ|💌;candle|ທຽນ|🕯️;tradition|ປະເພນີ|🏮"],
+["Travels","ການເດີນທາງ","🧳","travel|ເດີນທາງ|🧳;trip|ການໄປທ່ຽວ|🗺️;journey|ການເດີນທາງ|🚆;ticket|ປີ້|🎫;passport|ໜັງສືຜ່ານແດນ|🛂;luggage|ກະເປົາເດີນທາງ|🧳;hotel|ໂຮງແຮມ|🏨;airport|ສະໜາມບິນ|🛫;station|ສະຖານີ|🚉;map|ແຜນທີ່|🗺️;beach|ຫາດຊາຍ|🏖️;mountain|ພູ|⛰️;river|ແມ່ນ້ຳ|🏞️;restaurant|ຮ້ານອາຫານ|🍽️;tourist|ນັກທ່ອງທ່ຽວ|📸;guide|ຜູ້ນຳທ່ຽວ|🧑‍💼;camera|ກ້ອງຖ່າຍຮູບ|📷;suitcase|ກະເປົາເດີນທາງ|🧳;reservation|ການຈອງ|📅;souvenir|ຂອງຝາກ|🎁"]
+];
+const stages=["Listen & Learn","Speak & Check","Words Quiz","Puzzle Words","Matching Words","Unscramble","Listen & Choose","Word Hunt","Missing Letters"];
+let db=JSON.parse(localStorage.getItem("efy_db")||'{"profiles":{"Learner":{}},"active":"Learner","custom":[]}');
+let currentTheme=0,currentStage=0,idx=0,words=[],wrong=[],lastRecognition="",quizCount=0,quizCorrect=0;
+function save(){localStorage.setItem("efy_db",JSON.stringify(db))}
+const topicVerbs={"Letters": [{"en": "write", "lo": "ຂຽນ", "emoji": "✍️", "type": "verb"}, {"en": "read", "lo": "ອ່ານ", "emoji": "📖", "type": "verb"}, {"en": "spell", "lo": "ສະກົດຄຳ", "emoji": "🔤", "type": "verb"}, {"en": "say", "lo": "ເວົ້າ", "emoji": "🗣️", "type": "verb"}, {"en": "listen", "lo": "ຟັງ", "emoji": "👂", "type": "verb"}], "Numbers": [{"en": "count", "lo": "ນັບ", "emoji": "🔢", "type": "verb"}, {"en": "add", "lo": "ບວກ", "emoji": "➕", "type": "verb"}, {"en": "subtract", "lo": "ລົບ", "emoji": "➖", "type": "verb"}, {"en": "multiply", "lo": "ຄູນ", "emoji": "✖️", "type": "verb"}, {"en": "divide", "lo": "ຫານ", "emoji": "➗", "type": "verb"}], "Colour and Shape": [{"en": "colour", "lo": "ລະບາຍສີ", "emoji": "🖍️", "type": "verb"}, {"en": "draw", "lo": "ແຕ້ມ", "emoji": "✏️", "type": "verb"}, {"en": "paint", "lo": "ທາສີ", "emoji": "🎨", "type": "verb"}, {"en": "cut", "lo": "ຕັດ", "emoji": "✂️", "type": "verb"}, {"en": "make", "lo": "ເຮັດ", "emoji": "🛠️", "type": "verb"}], "Fruits and Vegetables": [{"en": "eat", "lo": "ກິນ", "emoji": "🍽️", "type": "verb"}, {"en": "wash", "lo": "ລ້າງ", "emoji": "🧼", "type": "verb"}, {"en": "cut", "lo": "ຕັດ", "emoji": "🔪", "type": "verb"}, {"en": "peel", "lo": "ປອກເປືອກ", "emoji": "🍌", "type": "verb"}, {"en": "grow", "lo": "ປູກ/ເຕີບໂຕ", "emoji": "🌱", "type": "verb"}], "Farm Animals": [{"en": "feed", "lo": "ໃຫ້ອາຫານ", "emoji": "🌾", "type": "verb"}, {"en": "milk", "lo": "ຮີດນົມ", "emoji": "🥛", "type": "verb"}, {"en": "ride", "lo": "ຂີ່", "emoji": "🐎", "type": "verb"}, {"en": "run", "lo": "ແລ່ນ", "emoji": "🏃", "type": "verb"}, {"en": "sleep", "lo": "ນອນ", "emoji": "😴", "type": "verb"}], "Wild Animals": [{"en": "hunt", "lo": "ລ່າ", "emoji": "🐾", "type": "verb"}, {"en": "climb", "lo": "ປີນ", "emoji": "🐒", "type": "verb"}, {"en": "roar", "lo": "ຄຳລາມ", "emoji": "🦁", "type": "verb"}, {"en": "run", "lo": "ແລ່ນ", "emoji": "🏃", "type": "verb"}, {"en": "hide", "lo": "ລີ້ຊ່ອນ", "emoji": "🌿", "type": "verb"}], "Sea Animals": [{"en": "swim", "lo": "ລອຍນ້ຳ", "emoji": "🏊", "type": "verb"}, {"en": "dive", "lo": "ດຳນ້ຳ", "emoji": "🤿", "type": "verb"}, {"en": "float", "lo": "ລອຍຕົວ", "emoji": "🛟", "type": "verb"}, {"en": "splash", "lo": "ສາດນ້ຳ", "emoji": "💦", "type": "verb"}, {"en": "catch", "lo": "ຈັບ", "emoji": "🎣", "type": "verb"}], "Arctic Animals": [{"en": "freeze", "lo": "ໜາວຈັດ", "emoji": "🧊", "type": "verb"}, {"en": "slide", "lo": "ໄຖລື່ນ", "emoji": "🛷", "type": "verb"}, {"en": "walk", "lo": "ຍ່າງ", "emoji": "🚶", "type": "verb"}, {"en": "swim", "lo": "ລອຍນ້ຳ", "emoji": "🏊", "type": "verb"}, {"en": "hunt", "lo": "ລ່າ", "emoji": "🐾", "type": "verb"}], "Stationery": [{"en": "write", "lo": "ຂຽນ", "emoji": "✍️", "type": "verb"}, {"en": "draw", "lo": "ແຕ້ມ", "emoji": "✏️", "type": "verb"}, {"en": "erase", "lo": "ລຶບ", "emoji": "🧽", "type": "verb"}, {"en": "cut", "lo": "ຕັດ", "emoji": "✂️", "type": "verb"}, {"en": "read", "lo": "ອ່ານ", "emoji": "📖", "type": "verb"}], "Sports": [{"en": "play", "lo": "ຫຼິ້ນ", "emoji": "⚽", "type": "verb"}, {"en": "run", "lo": "ແລ່ນ", "emoji": "🏃", "type": "verb"}, {"en": "jump", "lo": "ໂດດ", "emoji": "🤾", "type": "verb"}, {"en": "kick", "lo": "ເຕະ", "emoji": "⚽", "type": "verb"}, {"en": "throw", "lo": "ໂຍນ", "emoji": "🏀", "type": "verb"}], "Toys": [{"en": "play", "lo": "ຫຼິ້ນ", "emoji": "🧸", "type": "verb"}, {"en": "build", "lo": "ປະກອບ/ສ້າງ", "emoji": "🧱", "type": "verb"}, {"en": "throw", "lo": "ໂຍນ", "emoji": "🏀", "type": "verb"}, {"en": "catch", "lo": "ຮັບ/ຈັບ", "emoji": "👐", "type": "verb"}, {"en": "share", "lo": "ແບ່ງປັນ", "emoji": "🤝", "type": "verb"}], "Clothes": [{"en": "wear", "lo": "ນຸ່ງ/ໃສ່", "emoji": "👕", "type": "verb"}, {"en": "put on", "lo": "ສວມໃສ່", "emoji": "🧥", "type": "verb"}, {"en": "take off", "lo": "ຖອດອອກ", "emoji": "🧦", "type": "verb"}, {"en": "wash", "lo": "ຊັກ", "emoji": "🧼", "type": "verb"}, {"en": "fold", "lo": "ພັບ", "emoji": "🧺", "type": "verb"}], "Delicious Food": [{"en": "eat", "lo": "ກິນ", "emoji": "🍽️", "type": "verb"}, {"en": "drink", "lo": "ດື່ມ", "emoji": "🥤", "type": "verb"}, {"en": "cook", "lo": "ແຕ່ງກິນ", "emoji": "🍳", "type": "verb"}, {"en": "boil", "lo": "ຕົ້ມ", "emoji": "🍲", "type": "verb"}, {"en": "fry", "lo": "ຈືນ", "emoji": "🍳", "type": "verb"}], "Household Articles": [{"en": "clean", "lo": "ອະນາໄມ", "emoji": "🧹", "type": "verb"}, {"en": "cook", "lo": "ແຕ່ງກິນ", "emoji": "🍳", "type": "verb"}, {"en": "wash", "lo": "ລ້າງ/ຊັກ", "emoji": "🧼", "type": "verb"}, {"en": "open", "lo": "ເປີດ", "emoji": "🚪", "type": "verb"}, {"en": "close", "lo": "ປິດ", "emoji": "🔒", "type": "verb"}], "Transportation": [{"en": "drive", "lo": "ຂັບລົດ", "emoji": "🚗", "type": "verb"}, {"en": "ride", "lo": "ຂີ່", "emoji": "🏍️", "type": "verb"}, {"en": "fly", "lo": "ບິນ", "emoji": "✈️", "type": "verb"}, {"en": "sail", "lo": "ແລ່ນເຮືອ", "emoji": "⛵", "type": "verb"}, {"en": "travel", "lo": "ເດີນທາງ", "emoji": "🧳", "type": "verb"}], "Family": [{"en": "love", "lo": "ຮັກ", "emoji": "❤️", "type": "verb"}, {"en": "help", "lo": "ຊ່ວຍເຫຼືອ", "emoji": "🤝", "type": "verb"}, {"en": "care", "lo": "ເບິ່ງແຍງ", "emoji": "🫶", "type": "verb"}, {"en": "cook", "lo": "ແຕ່ງກິນ", "emoji": "🍳", "type": "verb"}, {"en": "play", "lo": "ຫຼິ້ນ", "emoji": "🧸", "type": "verb"}], "Self Recognition": [{"en": "live", "lo": "ອາໄສຢູ່", "emoji": "🏠", "type": "verb"}, {"en": "like", "lo": "ມັກ", "emoji": "❤️", "type": "verb"}, {"en": "want", "lo": "ຕ້ອງການ", "emoji": "🙋", "type": "verb"}, {"en": "have", "lo": "ມີ", "emoji": "🎒", "type": "verb"}, {"en": "speak", "lo": "ເວົ້າ", "emoji": "🗣️", "type": "verb"}], "Jobs": [{"en": "teach", "lo": "ສອນ", "emoji": "🧑‍🏫", "type": "verb"}, {"en": "help", "lo": "ຊ່ວຍເຫຼືອ", "emoji": "🤝", "type": "verb"}, {"en": "build", "lo": "ກໍ່ສ້າງ", "emoji": "🏗️", "type": "verb"}, {"en": "drive", "lo": "ຂັບລົດ", "emoji": "🚗", "type": "verb"}, {"en": "cook", "lo": "ແຕ່ງກິນ", "emoji": "🍳", "type": "verb"}], "Antonyms": [{"en": "increase", "lo": "ເພີ່ມຂຶ້ນ", "emoji": "📈", "type": "verb"}, {"en": "decrease", "lo": "ຫຼຸດລົງ", "emoji": "📉", "type": "verb"}, {"en": "push", "lo": "ຍູ້", "emoji": "➡️", "type": "verb"}, {"en": "pull", "lo": "ດຶງ", "emoji": "⬅️", "type": "verb"}, {"en": "rise", "lo": "ຂຶ້ນ", "emoji": "⬆️", "type": "verb"}], "In the Garden": [{"en": "plant", "lo": "ປູກ", "emoji": "🌱", "type": "verb"}, {"en": "water", "lo": "ຫົດນ້ຳ", "emoji": "🚿", "type": "verb"}, {"en": "dig", "lo": "ຂຸດ", "emoji": "🪏", "type": "verb"}, {"en": "grow", "lo": "ເຕີບໂຕ", "emoji": "🌿", "type": "verb"}, {"en": "pick", "lo": "ເກັບ/ເດັດ", "emoji": "🌼", "type": "verb"}], "Weather and Seasons": [{"en": "shine", "lo": "ສ່ອງແສງ", "emoji": "☀️", "type": "verb"}, {"en": "rain", "lo": "ຝົນຕົກ", "emoji": "🌧️", "type": "verb"}, {"en": "blow", "lo": "ພັດ", "emoji": "🌬️", "type": "verb"}, {"en": "freeze", "lo": "ແຂງຕົວ", "emoji": "❄️", "type": "verb"}, {"en": "melt", "lo": "ລະລາຍ", "emoji": "💧", "type": "verb"}], "The Days": [{"en": "work", "lo": "ເຮັດວຽກ", "emoji": "💼", "type": "verb"}, {"en": "study", "lo": "ຮຽນ", "emoji": "📚", "type": "verb"}, {"en": "rest", "lo": "ພັກຜ່ອນ", "emoji": "🛌", "type": "verb"}, {"en": "visit", "lo": "ໄປຢ້ຽມຢາມ", "emoji": "🚶", "type": "verb"}, {"en": "celebrate", "lo": "ສະຫຼອງ", "emoji": "🎉", "type": "verb"}], "Festivals": [{"en": "celebrate", "lo": "ສະຫຼອງ", "emoji": "🎉", "type": "verb"}, {"en": "dance", "lo": "ເຕັ້ນ", "emoji": "💃", "type": "verb"}, {"en": "sing", "lo": "ຮ້ອງເພງ", "emoji": "🎤", "type": "verb"}, {"en": "give", "lo": "ໃຫ້", "emoji": "🎁", "type": "verb"}, {"en": "invite", "lo": "ເຊີນ", "emoji": "💌", "type": "verb"}], "Travels": [{"en": "travel", "lo": "ເດີນທາງ", "emoji": "🧳", "type": "verb"}, {"en": "visit", "lo": "ໄປຢ້ຽມຢາມ", "emoji": "📍", "type": "verb"}, {"en": "book", "lo": "ຈອງ", "emoji": "📅", "type": "verb"}, {"en": "pack", "lo": "ຈັດກະເປົາ", "emoji": "🧳", "type": "verb"}, {"en": "explore", "lo": "ສຳຫຼວດ", "emoji": "🗺️", "type": "verb"}]};
+function parseTheme(t){const base=t[3].split(";").map(x=>{let [en,lo,emoji]=x.split("|");return {en,lo,emoji,type:"word"}});return base.concat(topicVerbs[t[0]]||[])}
+function profile(){return db.profiles[db.active]||(db.profiles[db.active]={})}
+function go(page){document.querySelectorAll("main>section").forEach(s=>s.classList.add("hide"));document.getElementById(page).classList.remove("hide");document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));if(page==="progress")renderProgress();if(page==="custom")renderCustom();window.scrollTo({top:0,behavior:"instant"})}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.page));
+document.getElementById("difficulty").addEventListener("change",()=>{
+ document.getElementById("difficultyHelp").textContent=levelHelp();
+ if(!document.getElementById("activity").classList.contains("hide"))renderActivity();
+});
+function renderThemes(){document.getElementById("themes").innerHTML=themes.map((t,i)=>`<div class="card theme" role="button" tabindex="0" onclick="openTheme(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTheme(${i})}"><div class="emoji">${t[2]}</div><h3>${t[0]}</h3><div class="small">${t[1]} · ${parseTheme(t).length} words</div></div>`).join("");document.getElementById("topicSwitcher").innerHTML=themes.map((t,i)=>`<option value="${i}">${t[0]} — ${t[1]}</option>`).join("")}
+function openTheme(i){
+ if(!Number.isInteger(i)||!themes[i])return;
+ currentTheme=i;words=parseTheme(themes[i]);currentStage=0;idx=0;wrong=[];quizCount=0;quizCorrect=0;
+ const activity=document.getElementById("activity");
+ activity.classList.add("hide");activity.innerHTML="";
+ document.getElementById("stageHeading").classList.remove("hide");
+ document.getElementById("stages").classList.remove("hide");
+ document.getElementById("topicTitle").textContent=themes[i][0];
+ document.getElementById("topicInfo").textContent=themes[i][1]+" · "+words.length+" words (including 5 useful verbs)";
+ document.getElementById("topicSwitcher").value=String(i);
+ renderStages();go("practice");
+}
+function stageDone(s){return !!(profile()[currentTheme]&&profile()[currentTheme].done&&profile()[currentTheme].done[s])}
+function renderStages(){
+ document.getElementById("stages").innerHTML=stages.map((s,i)=>{
+   const unlocked=i<2||stageDone(i-1);
+   return `<button class="stage ${unlocked?"":"locked"}" ${unlocked?`onclick="startStage(${i})"`:"disabled"}>
+     <b>${i+1}. ${s}</b><span class="small">${stageDone(i)?"✓ Completed":unlocked?"Ready to practise":"🔒 Complete the previous stage first"}</span>
+   </button>`;
+ }).join("");
+}
+function startStage(s){
+ currentStage=s;idx=0;wrong=[];quizCount=0;quizCorrect=0;
+ document.getElementById("stageHeading").classList.add("hide");
+ document.getElementById("stages").classList.add("hide");
+ const activity=document.getElementById("activity");
+ activity.classList.remove("hide");
+ renderActivity();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function backToStages(){
+ document.getElementById("activity").classList.add("hide");
+ document.getElementById("stageHeading").classList.remove("hide");
+ document.getElementById("stages").classList.remove("hide");
+ renderStages();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function speak(text,rate=1){if(!("speechSynthesis"in window)){alert("Speech audio is not supported in this browser.");return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=rate;speechSynthesis.speak(u)}
+function shuffled(a){return [...a].sort(()=>Math.random()-.5)}
+function difficulty(){return document.getElementById("difficulty")?.value||"Beginner"}
+function choiceCount(){return difficulty()==="Beginner"?3:difficulty()==="Intermediate"?4:5}
+function levelHelp(){
+ return difficulty()==="Beginner"?"Easy: pictures + Lao clues + 3 choices."
+ :difficulty()==="Intermediate"?"Medium: fewer clues + 4 choices."
+ :"Hard: no picture/Lao clues in spelling tasks + 5 choices and more missing letters.";
+}
+function showPicture(w){return difficulty()!=="Challenge"?`<div class="picture">${w.emoji}</div>`:""}
+function showLao(w){return difficulty()==="Beginner"?`<div class="lao">${w.lo}</div>`:""}
+function matchingCount(){return choiceCount()}
+function scrambleHint(w){return difficulty()==="Beginner"?showPicture(w)+showLao(w):difficulty()==="Intermediate"?showPicture(w):""}
+function escAttr(v){return String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/'/g,"\\\\'")}
+function optionRow(label,value,correct,audioText){
+ const a=escAttr(audioText||label),v=escAttr(value),c=escAttr(correct);
+ return `<div class="option-row"><button class="option" onclick="answer('${v}','${c}')">${label}</button><button class="audio-option" aria-label="Listen to ${a}" title="Listen to this word" onclick="speak('${a}')">🔊</button></div>`;
+}
+function renderActivity(){
+ let w=words[idx%words.length],box=document.getElementById("activity"),s=currentStage;
+ const level=difficulty();
+ let html=`<div class="small">${level} · ${levelHelp()}<br>Stage ${s+1} of 9 · Word ${idx+1} of ${words.length}</div><div class="progress"><span style="width:${(idx/words.length)*100}%"></span></div>`;
+ if(s===0){
+   html+=`${showPicture(w)}<div class="word">${w.en}</div>${showLao(w)}
+   <div class="actions"><button class="btn primary" onclick="speak('${w.en}')">🔊 Listen</button><button class="btn" onclick="speak('${w.en}',.72)">🐢 Slow</button><button class="btn" onclick="speak('${w.en}')">↻ Replay</button></div>
+   <div class="feedback">Example: <b>${example(w.en)}</b><br><span class="small">${level==="Beginner"?"Listen and look at the meaning.":level==="Intermediate"?"Listen, then try to remember the meaning before checking.":"Listen carefully and recall the meaning without translation."}</span></div>`;
+ }
+ if(s===1){
+   html+=`${showPicture(w)}<div class="word">${w.en}</div>${showLao(w)}
+   <div class="actions"><button class="btn" onclick="speak('${w.en}')">🔊 Listen first</button><button class="btn primary" onclick="recordWord('${w.en}')">🎙️ Speak</button></div>
+   <div id="speechResult" class="feedback">${level==="Beginner"?"Listen first, then repeat the word.":level==="Intermediate"?"Try saying the word before listening to the model.":"Say the word from memory, then compare with the model."} Browser recognition provides a word-match estimate, not professional pronunciation scoring.</div>`;
+ }
+ if([2,6,7].includes(s)){
+   let opts=shuffled([w,...shuffled(words.filter(x=>x.en!==w.en)).slice(0,choiceCount()-1)]);
+   let prompt=s===2?`${level==="Challenge"?"Choose the correct word without picture clues:":"Choose the English word for this picture:"} ${level==="Challenge"?"":`<div class="picture">${w.emoji}</div>`}`
+    :s===6?`Listen and choose the matching picture: <button class="btn primary" onclick="speak('${w.en}')">🔊 Play word</button>`
+    :`Find the word you hear: <button class="btn primary" onclick="speak('${w.en}')">🔊 Play word</button>`;
+   html+=`<div>${prompt}</div>${opts.map(o=>optionRow(s===6?(level==="Beginner"?o.emoji+" "+o.lo:level==="Intermediate"?o.emoji+" "+o.en:o.en):o.en,o.en,w.en,o.en)).join("")}`;
+ }
+ if(s===3){
+   let opts=shuffled([w,...shuffled(words.filter(x=>x.en!==w.en)).slice(0,choiceCount()-1)]);
+   html+=`${level==="Challenge"?"":`<div class="picture">${w.emoji}</div>`}<h3>${level==="Beginner"?"Which word matches this picture?":level==="Intermediate"?"Choose the word that matches the picture.":"Choose the correct word. No picture clue!"}</h3>${opts.map(o=>optionRow(o.en,o.en,w.en,o.en)).join("")}`;
+ }
+ if(s===4){
+   let pool=shuffled(words.filter(x=>x.en!==w.en)).slice(0,matchingCount()-1);
+   let pairs=shuffled([w,...pool]);
+   html+=`<h3>${level==="Beginner"?"Match the English word with its Lao meaning.":level==="Intermediate"?"Match each word. Read carefully.":"Match the words without extra clues."}</h3>
+   ${pairs.map(o=>optionRow(level==="Challenge"?o.lo:o.en+" — "+o.lo,o.lo,w.lo,o.en)).join("")}`;
+ }
+ if(s===5){
+   let letters=shuffled(w.en.replace(/\\s/g,"").split(""));
+   html+=`${scrambleHint(w)}<h3>Unscramble the letters</h3><div class="word">${letters.join(" · ")}</div>
+   ${level==="Beginner"?`<div class="small">Use the picture and Lao meaning as clues.</div>`:level==="Intermediate"?`<div class="small">Use the picture as a clue.</div>`:`<div class="small">Hard mode: no picture or translation clues.</div>`}
+   <input id="typedAnswer" placeholder="Type the correct word"><button class="btn primary" onclick="answer(document.getElementById('typedAnswer').value.toLowerCase(),'${w.en}')">Check</button>`;
+ }
+ if(s===8){
+   let missing=w.en.length>3?(level==="Beginner"?1:level==="Intermediate"?Math.max(2,Math.floor(w.en.length/3)):Math.max(2,Math.ceil(w.en.length/2))):1;
+   missing=Math.min(missing,Math.max(1,w.en.replace(/\\s/g,"").length-1));
+   let shown=[...w.en],positions=[];
+   while(positions.length<missing){let q=Math.floor(Math.random()*shown.length);if(shown[q]!==" "&&!positions.includes(q))positions.push(q)}
+   positions.forEach(q=>shown[q]="_");
+   html+=`${level==="Challenge"?"":`<div class="picture">${w.emoji}</div>`}<h3>${shown.join(" ")}</h3>${level==="Beginner"?`<div class="lao">${w.lo}</div>`:level==="Intermediate"?`<div class="small">Use the picture to help you.</div>`:`<div class="small">Hard mode: complete the word without translation clues.</div>`}
+   <input id="typedAnswer" placeholder="Type the complete word"><button class="btn primary" onclick="answer(document.getElementById('typedAnswer').value.toLowerCase(),'${w.en}')">Check</button>`;
+ }
+ html+=`<div id="answerFeedback"></div><div class="actions"><button class="btn" onclick="nextWord()">Skip / Next →</button><button class="btn" onclick="go('home')">Exit practice</button></div>`;
+ box.innerHTML=html;
+}
+function example(w){return ({apple:"I eat an apple.",banana:"I like bananas.",book:"This is my book.",dog:"The dog is friendly.",cat:"The cat is sleeping.",teacher:"She is a teacher.",water:"I drink water every day."})[w.toLowerCase()]||"I can see a "+w.toLowerCase()+"."}
+function answer(got,expected){quizCount++;let ok=got.toLowerCase().trim()===expected.toLowerCase().trim();if(ok)quizCorrect++;else wrong.push(words[idx%words.length]);let f=document.getElementById("answerFeedback");f.className="feedback";f.innerHTML=ok?"✅ Correct!":`❌ Not quite. Correct answer: <b>${expected}</b>`;setTimeout(nextWord,850)}
+function nextWord(){idx++;if(idx>=words.length){finishStage();return}renderActivity()}
+function finishStage(){
+ let p=profile();p[currentTheme]=p[currentTheme]||{done:{},scores:{}};
+ let score=currentStage===0?100:currentStage===1?null:Math.round(quizCorrect/Math.max(1,quizCount)*100);
+ const passed=currentStage<2||score>=80;
+ const box=document.getElementById("activity");
+ if(passed){
+   p[currentTheme].done[currentStage]=true;p[currentTheme].scores[currentStage]=score??100;save();renderStages();
+   const next=currentStage+1,hasNext=next<stages.length;
+   box.innerHTML=`<h2>Stage completed! 🎉</h2><div class="word">${score===null?"Completed":score+"%"}</div>
+     <p>${hasNext?"Great work! The next stage is now unlocked.":"Congratulations! You completed all 9 stages."}</p>
+     <div class="actions">
+       ${hasNext?`<button class="btn primary" onclick="startStage(${next})">Next Stage →</button>`:`<button class="btn primary" onclick="backToStages()">View stages</button>`}
+       <button class="btn" onclick="backToStages()">Back to stages</button>
+     </div>`;
+ }else{
+   box.innerHTML=`<h2>Keep practising!</h2><div class="word">${score}%</div><p>You need 80% to unlock the next stage.</p><button class="btn primary" onclick="startStage(${currentStage})">Try again</button><button class="btn" onclick="backToStages()">Back to stages</button>`;
+ }
+}
+async function recordWord(target){
+ const out=document.getElementById("speechResult");
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(location.protocol!=="https:" && location.hostname!=="localhost"){
+   out.innerHTML="<b>Microphone needs a secure website.</b><br>This file is open in an Android content:// preview. That preview cannot grant microphone access. The speaking feature will work after the site is published on an HTTPS address and opened in Chrome.";
+   return;
+ }
+ if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){out.textContent="This browser cannot access the microphone. Please open the website in an updated Chrome browser over HTTPS.";return;}
+ if(!SR){out.textContent="Speech recognition is not supported in this browser. Please use an updated Google Chrome browser.";return;}
+ out.textContent="Please allow microphone access when your browser asks…";
+ let stream;
+ try{
+   stream=await navigator.mediaDevices.getUserMedia({audio:true});
+   stream.getTracks().forEach(track=>track.stop());
+ }catch(err){
+   const msg=err&&err.name==="NotAllowedError"?"Microphone permission was denied. Open Chrome site settings, allow Microphone, then reload the page.":err&&err.name==="NotFoundError"?"No microphone was found on this device.":"Could not access the microphone: "+(err&&err.message||"unknown error");
+   out.textContent=msg;return;
+ }
+ const r=new SR();r.lang="en-US";r.interimResults=false;r.maxAlternatives=1;out.textContent="Listening… Say the word now.";
+ r.onresult=e=>{const heard=e.results[0][0].transcript.toLowerCase().trim();const exact=heard===target.toLowerCase();const contains=heard.includes(target.toLowerCase());const score=exact?100:(contains?85:0);const p=profile();p.speaking=p.speaking||{};const old=p.speaking[target]||{latest:0,best:0};old.latest=score;old.best=Math.max(old.best,score);p.speaking[target]=old;save();out.innerHTML=`You said: <b>${heard}</b><br>Word-match estimate: <b>${score}%</b><br><span class="small">This checks whether the spoken text matches the target word. It is not a professional pronunciation-quality score.</span>`};
+ r.onerror=e=>{let msg=e.error==="not-allowed"?"Chrome blocked microphone access. Check Site settings → Microphone → Allow, then reload.":e.error==="service-not-allowed"?"The speech service is unavailable in this browser or preview. Try the published HTTPS website in Chrome.":"Speech recognition error: "+e.error;out.textContent=msg};
+ r.onend=()=>{};
+ try{r.start()}catch(err){out.textContent="Could not start speech recognition. Please reload the HTTPS website and try again."}
+}
+function ensureCustomSets(){
+ if(!Array.isArray(db.customSets))db.customSets=[];
+ if(db.custom.length&&!db.customSets.length){
+   db.customSets.push({id:"legacy",name:"My Vocabulary",words:db.custom});
+   db.custom=[];
+   save();
+ }
+}
+let activeCustomSet=null;
+function createVocabularySet(){
+ const name=document.getElementById("newSetName").value.trim();
+ if(!name){alert("Please enter a vocabulary set name.");return;}
+ ensureCustomSets();
+ const id="set_"+Date.now();
+ db.customSets.push({id,name,words:[]});save();
+ document.getElementById("newSetName").value="";
+ selectCustomSet(id);renderCustom();
+}
+function selectCustomSet(id){
+ ensureCustomSets();activeCustomSet=id;
+ const set=db.customSets.find(x=>x.id===id);if(!set)return;
+ document.getElementById("setEditor").classList.remove("hide");
+ document.getElementById("activeSetTitle").textContent=set.name;
+ renderCustom();
+}
+function addWord(){
+ ensureCustomSets();
+ const en=document.getElementById("newEn").value.trim(),lo=document.getElementById("newLao").value.trim(),emoji=document.getElementById("newEmoji").value.trim()||"🔤";
+ if(!activeCustomSet){alert("Create or select a vocabulary set first.");return;}
+ if(!en||!lo){alert("Please enter an English word and Lao translation.");return;}
+ const set=db.customSets.find(x=>x.id===activeCustomSet);if(!set)return;
+ set.words.push({en,lo,emoji});save();
+ document.getElementById("newEn").value="";document.getElementById("newLao").value="";document.getElementById("newEmoji").value="";
+ renderCustom();renderCustomSets();
+}
+function renderCustom(){
+ ensureCustomSets();
+ const set=db.customSets.find(x=>x.id===activeCustomSet);
+ document.getElementById("customList").innerHTML=set?set.words.map((w,i)=>`<div class="toolbar">${w.emoji} <b>${w.en}</b> — ${w.lo} <button class="btn" onclick="deleteCustomWord(${i})">Delete</button></div>`).join("")||"No words in this set yet.": "Select a group to add words.";
+ document.getElementById("activeSetTitle").textContent=set?set.name:"Selected set";
+ renderCustomSets();
+}
+function deleteCustomWord(i){const set=db.customSets.find(x=>x.id===activeCustomSet);if(set){set.words.splice(i,1);save();renderCustom()}}
+function renderCustomSets(){
+ ensureCustomSets();
+ document.getElementById("customSetsList").innerHTML=db.customSets.map(s=>`<div class="card"><h3>${s.name}</h3><p class="muted">${s.words.length} words</p><div class="actions"><button class="btn" onclick="selectCustomSet('${s.id}')">Add / Edit</button><button class="btn primary" ${s.words.length<1?"disabled":""} onclick="openCustomSet('${s.id}')">Practise 9 stages →</button></div></div>`).join("")||"No vocabulary groups yet.";
+}
+function openCustomSet(id){
+ const set=db.customSets.find(x=>x.id===id);if(!set||!set.words.length){alert("Please add at least one word first.");return;}
+ currentTheme="custom_"+id;words=set.words.map(w=>({...w,type:"word"}));currentStage=0;idx=0;wrong=[];quizCount=0;quizCorrect=0;
+ document.getElementById("activity").classList.add("hide");document.getElementById("activity").innerHTML="";
+ document.getElementById("stageHeading").classList.remove("hide");document.getElementById("stages").classList.remove("hide");
+ document.getElementById("topicTitle").textContent=set.name;
+ document.getElementById("topicInfo").textContent="My Vocabulary · "+words.length+" words";
+ renderStages();go("practice");
+}
+function renderProgress(){let p=profile(),done=0,sc=[];Object.values(p).forEach(v=>{if(v&&v.done){done+=Object.values(v.done).filter(Boolean).length;sc.push(...Object.values(v.scores||{}).filter(x=>x!==null))}});document.getElementById("progressStats").innerHTML=`<div class="card"><b>${done}</b><div class="small">Stages completed</div></div><div class="card"><b>${sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length)+"%":"—"}</b><div class="small">Average quiz score</div></div><div class="card"><b>${(db.customSets||[]).reduce((n,s)=>n+s.words.length,0)+(db.custom||[]).length}</b><div class="small">Custom words</div></div>`;document.getElementById("reviewWords").textContent="Words answered incorrectly during the current practice are shown in the practice feedback. Persistent spaced review is planned for a later version."}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="english-for-you-progress.json";a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{db=JSON.parse(r.result);save();alert("Progress imported.");renderProgress()}catch{alert("Invalid backup file.")}};r.readAsText(f)}
+renderThemes();
+</script></body></html>
