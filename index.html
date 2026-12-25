@@ -1,513 +1,110 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DUCK ENGLISH PRACTICE | Duck English Class</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#176b55"><title>DUCK ENGLISH PRACTICE</title>
 <style>
-:root{--blue:#287fc1;--navy:#17324d;--sky:#eaf5ff;--green:#238653;--mint:#e9f7ef;--gold:#e5a72e;--ink:#243447;--muted:#6b7b8d;--line:#e4ebf2;--bg:#f5f8fc;--white:#fff;--red:#c34e59}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-button{font:inherit;cursor:pointer;border:0;border-radius:13px;padding:12px 16px;font-weight:700}
-button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--blue);color:white}.soft{background:#eef4fa;color:var(--navy)}.green{background:var(--green);color:white}.outline{background:white;border:1px solid var(--line);color:var(--navy)}
-.app{max-width:1080px;margin:auto;padding:20px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
-.brand{display:flex;gap:12px;align-items:center}.duck{width:48px;height:48px;border-radius:16px;background:#fff1c9;display:grid;place-items:center;font-size:28px}
-.brand h1{font-size:18px;margin:0;color:var(--navy)}.brand small{color:var(--muted)}
-.profile{background:white;border:1px solid var(--line);padding:9px 13px;border-radius:14px;font-weight:700}
-.hero{background:linear-gradient(120deg,#e6f3ff,#f2f8ff);border:1px solid #d8eafa;border-radius:22px;padding:22px;margin-bottom:18px}
-.hero h2{font-size:26px;margin:0 0 4px}.hero p{margin:0;color:#526b80}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.stat{background:#ffffffc9;border-radius:14px;padding:12px}.stat b{display:block;font-size:20px;color:var(--blue)}.stat span{font-size:12px;color:var(--muted)}
-.layout{display:grid;grid-template-columns:1.3fr .7fr;gap:18px}.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 4px 18px #1d3a5708}
-h3{margin:0 0 12px;font-size:18px}.muted{color:var(--muted)}.journey{display:grid;gap:10px}
-.topic{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:15px;padding:13px;background:white}
-.topic.current{border:2px solid var(--blue);background:#f5faff}.topic.done{background:#f0faf4;border-color:#cdebd8}.topic.locked{opacity:.62;background:#f7f9fb}
-.num{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#edf3f9;font-weight:800}.topic.done .num{background:#d9f1e2;color:var(--green)}.topic.current .num{background:#dceeff;color:var(--blue)}
-.topic-info{flex:1}.topic-info b{display:block}.topic-info small{color:var(--muted)}.pill{font-size:11px;padding:5px 9px;border-radius:99px;background:#edf1f5;color:#58697a;font-weight:800}.pill.ok{background:#dcf4e5;color:#207346}.pill.now{background:#deefff;color:#176aa8}
-.progress{height:8px;background:#e9eff5;border-radius:99px;overflow:hidden;margin-top:7px}.progress i{display:block;height:100%;background:var(--blue);width:4%}
-.side-list{display:grid;gap:9px}.side-row{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0}.side-row:last-child{border:0}
-.hidden{display:none!important}.back{background:transparent;color:var(--blue);padding:4px 0;margin-bottom:12px}
-.topic-head{display:flex;align-items:center;gap:14px}.fruit-art{width:88px;height:88px;border-radius:20px;background:#fff4df;display:grid;place-items:center;font-size:48px}
-.activity-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
-.activity{border:1px solid var(--line);border-radius:14px;padding:13px;display:flex;align-items:center;gap:10px;background:white}
-.activity .ico{font-size:23px}.activity small{display:block;color:var(--muted)}.activity.selected{border-color:#7ab6e8;background:#f2f9ff}.activity.locked{opacity:.58;background:#f7f9fb;cursor:not-allowed}.activity.locked .ico{filter:grayscale(1)}.topic{cursor:pointer}.topic:hover{border-color:#9bc9ec;background:#f7fbff}.topic.locked{opacity:1;background:#fff}.topic.locked .pill{background:#e8f1fa;color:#28658f}.stage-note{font-size:12px;color:var(--muted);margin-top:3px}.topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.group{margin-top:16px}.group-head{display:flex;justify-content:space-between;align-items:center}.group-head b{font-size:14px}
-.wordcard{text-align:center;padding:18px 8px}.wordpic{font-size:90px;background:#fff5e4;width:180px;height:145px;margin:0 auto 10px;border-radius:22px;display:grid;place-items:center}
-.word{font-size:36px;font-weight:850;color:var(--navy);margin:0}.ipa{color:var(--muted);margin:4px 0 12px}
-.meaning{background:#f5f8fb;border-radius:14px;padding:12px;margin:12px 0;text-align:left}.recordbox{border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:14px}
-.record-actions{display:flex;gap:8px;flex-wrap:wrap}.record-actions button{flex:1;min-width:120px}
-.status{padding:10px 12px;background:#f3f7fb;border-radius:12px;color:var(--muted);font-size:13px;margin-top:10px}
-.notice{background:#fff8e8;border:1px solid #f3e2b7;border-radius:13px;padding:12px;color:#76591e;font-size:13px;margin-top:12px}
-.scorebox{background:#f3f7fb;border-radius:14px;padding:14px;margin-top:12px}.scorebig{font-size:26px;font-weight:850;color:var(--muted)}.meter{height:12px;background:#e8eef4;border-radius:99px;overflow:hidden;margin:8px 0}.meter i{display:block;height:100%;width:0%;background:#238653;transition:width .08s}.quality{padding:10px 12px;border-radius:12px;background:#f3f7fb;color:var(--muted);font-size:13px;margin-top:10px}.quality.good{background:#e9f7ef;color:#206b43}.quality.warn{background:#fff5df;color:#795b1e}.quality.bad{background:#fff0f0;color:#9d3b43}
-.footer{color:var(--muted);font-size:12px;text-align:center;margin:20px 0 6px}
-@media(max-width:760px){.app{padding:13px}.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.activity-grid,.topic-grid{grid-template-columns:1fr}.hero h2{font-size:22px}.top{align-items:flex-start}}
-
-
-.lesson-shell{max-width:760px;margin:8px auto 2px;text-align:left}
-.lesson-top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:12px;margin-bottom:7px}
-.lesson-progress{height:6px;background:#eaf0f5;border-radius:99px;overflow:hidden;margin-bottom:10px}
-.lesson-progress span{display:block;height:100%;background:var(--green);width:4%;transition:width .2s}
-.lesson-main{display:grid;grid-template-columns:104px minmax(0,1fr);gap:13px;align-items:center;margin:4px 0 10px}
-.lesson-picture{width:104px;height:104px;margin:0;border-radius:20px;background:#fff5e5;display:grid;place-items:center;font-size:58px}
-.lesson-word{font-size:clamp(32px,6vw,44px);font-weight:850;line-height:1.02;color:var(--navy);margin:0 0 5px}
-.lesson-ipa{font-size:15px;color:var(--muted);margin:0 0 8px}
-.lesson-speak{padding:8px 12px;font-size:13px;border-radius:11px}
-.lesson-details{display:grid;grid-template-columns:1fr 1.35fr;gap:8px;margin:8px 0}
-.lesson-meaning{background:#f3f7fa;border-radius:13px;padding:10px 12px;text-align:left;font-size:14px;margin:0;min-width:0}
-.lesson-meaning .lesson-translation{font-size:19px;font-weight:700;margin-top:3px}
-.lesson-example{background:#fff9e9;border:1px solid #f4e6c5;border-radius:13px;padding:10px 12px;text-align:left;font-size:14px;margin:0;min-width:0}
-.lesson-example .example-en{font-size:15px;font-weight:650;margin-top:3px}
-.lesson-example .example-lo{font-size:13px;margin-top:2px}
-.lesson-actions{display:flex;gap:8px;justify-content:stretch;flex-wrap:nowrap;margin-top:10px}
-.lesson-actions button{min-width:0;flex:1;padding:11px 8px;font-size:14px}
-.lesson-hint{font-size:11px;color:var(--muted);margin-top:7px;text-align:center}
-@media(max-width:600px){
- .lesson-shell{margin-top:4px}
- .lesson-main{grid-template-columns:88px minmax(0,1fr);gap:11px}
- .lesson-picture{width:88px;height:88px;font-size:49px;border-radius:17px}
- .lesson-word{font-size:34px}
- .lesson-ipa{font-size:14px;margin-bottom:6px}
- .lesson-speak{padding:7px 9px;font-size:12px}
- .lesson-details{grid-template-columns:.85fr 1.15fr;gap:7px}
- .lesson-meaning,.lesson-example{padding:9px;font-size:12px}
- .lesson-meaning .lesson-translation{font-size:17px}
- .lesson-example .example-en{font-size:13px}
- .lesson-example .example-lo{font-size:11px}
- .lesson-actions button{font-size:13px;padding:10px 5px}
- .lesson-hint{font-size:10px}
-}
-@media(max-width:380px){
- .lesson-main{grid-template-columns:76px minmax(0,1fr)}
- .lesson-picture{width:76px;height:76px;font-size:43px}
- .lesson-word{font-size:30px}
- .lesson-details{grid-template-columns:1fr}
-}
-
-
-
-.assess-panel{margin:8px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:#fff}
-.assess-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.assess-actions button{flex:1;min-width:120px;padding:10px 9px;font-size:13px}
-.assess-status{font-size:12px;color:var(--muted);margin-top:7px;min-height:18px}
-.assess-result{display:none;margin-top:9px;padding:10px;border-radius:12px;background:#eff8f2}
-.assess-score{font-size:28px;font-weight:850;color:var(--green)}
-.assess-feedback{font-size:13px;margin-top:3px}
-
+:root{--green:#176b55;--green2:#228b68;--mint:#e7f5ef;--yellow:#ffe19a;--ink:#20312c;--muted:#6c7c76;--paper:#f5faf7;--line:#dce9e2;--white:#fff;--blue:#287fbd;--red:#bd4b4b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Noto Sans Lao",sans-serif}
+header{background:linear-gradient(120deg,#135b49,#24866a);color:#fff;padding:16px max(16px,calc((100% - 1000px)/2));position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px}.duck{font-size:36px;background:#ffffff20;border-radius:14px;padding:6px}.brand h1{font-size:clamp(19px,4vw,27px);margin:0}.brand p{margin:2px 0 0;color:#d8f3e7;font-size:12px}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}button,.btn{border:0;border-radius:12px;padding:11px 14px;background:#edf6f1;color:var(--green);font:inherit;font-weight:750;cursor:pointer}nav button{padding:8px 12px;background:#ffffff20;color:#fff}nav button.active,.primary{background:var(--yellow)!important;color:#463708!important}button:disabled{opacity:.4;cursor:not-allowed}
+main{max-width:1000px;margin:18px auto;padding:0 14px 50px}.hidden{display:none!important}
+.hero,.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:17px;box-shadow:0 3px 15px #173d2b08}.hero{background:var(--mint);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h2{margin:0 0 8px}.muted,.small{color:var(--muted)}.small{font-size:13px}.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{background:white;border:1px solid var(--line);padding:8px 12px;border-radius:12px;min-width:82px}.stat b{display:block;font-size:20px;color:var(--green)}
+.section{font-size:20px;margin:22px 0 10px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.topic{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px;cursor:pointer;min-height:104px}.topic:active{transform:scale(.99)}.topic .emoji{font-size:29px}.topic b{display:block}.topic small{color:var(--muted)}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}.toolbar input,.toolbar select,input,textarea{border:1px solid var(--line);border-radius:10px;padding:10px;background:white;color:var(--ink);font:inherit}
+.group{margin:18px 0}.group-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px;font-weight:800}.pill{background:#edf3f1;border-radius:30px;padding:4px 10px;font-size:12px;color:#52665e}
+.stage-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stage{border:1px solid var(--line);background:white;border-radius:13px;padding:11px;text-align:left;display:flex;gap:9px;align-items:center;min-height:65px}.stage.locked{opacity:.48}.stage .ico{font-size:23px}.stage small{display:block;color:var(--muted);font-size:11px}
+.lesson{max-width:680px;margin:0 auto}.lesson-top{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}.progress{height:8px;background:#e7eeeb;border-radius:9px;overflow:hidden;margin:8px 0 15px}.progress span{display:block;height:100%;background:var(--green2)}
+.wordrow{display:flex;align-items:center;gap:14px;justify-content:center}.picture{width:110px;height:110px;border-radius:20px;background:#fff5e4;display:grid;place-items:center;font-size:58px;flex-shrink:0}.word{font-size:clamp(30px,7vw,42px);font-weight:850;color:#193b56;line-height:1.05}.ipa{color:var(--muted);font-size:18px;margin:5px 0}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0}.detail{background:#f3f7f9;padding:12px;border-radius:14px}.detail.example{background:#fff8e7}.detail b{display:block;margin-bottom:4px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.actions button{flex:1;min-width:100px}.primary-blue{background:var(--blue);color:white}.navrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.navrow button{padding:14px}
+.exercise-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.option{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px;text-align:center;font-weight:700}.feedback{padding:10px;border-radius:12px;background:#f1f7f4;margin:10px 0}.good{color:#16754f}.bad{color:#b54c4c}
+footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
+@media(max-width:520px){.stage-grid{grid-template-columns:1fr 1fr}.details{grid-template-columns:1fr}.wordrow{justify-content:flex-start}.picture{width:88px;height:88px;font-size:46px}.hero{padding:14px}.topic{min-height:92px}}
 </style>
-</head>
-<body>
-<div class="app">
-  <header class="top">
-    <div class="brand"><div class="duck">🦆</div><div><h1>DUCK ENGLISH PRACTICE</h1><small>Learn • Play • Remember</small></div></div>
-    <div class="profile">👤 Student <span class="muted">⌄</span></div>
-  </header>
-
-  <section id="home">
-    <div class="hero">
-      <h2>Hello, Student! 👋</h2><p>Your English vocabulary journey starts here. Keep learning!</p>
-      <div class="stats">
-        <div class="stat"><b id="xp">120 XP</b><span>Total points</span></div>
-        <div class="stat"><b>1 / 24</b><span>Topics completed</span></div>
-        <div class="stat"><b>Level 1</b><span>Beginner</span></div>
-      </div>
-    </div>
-    <div class="layout">
-      <section class="panel"><h3>🗺️ Vocabulary Journey</h3><div class="muted" style="font-size:13px;margin-bottom:12px">Choose any vocabulary category freely. Categories are never locked; only practice stages inside each category are unlocked step by step.</div><div id="journey" class="journey"></div></section>
-      <aside class="panel"><h3>📊 My Learning</h3><div class="side-list">
-        <div class="side-row"><span>Current topic</span><b id="currentTopic">Animals</b></div>
-        <div class="side-row"><span>Activities passed</span><b id="passedCount">0 / 5</b></div>
-        <div class="side-row"><span>Pronunciation pass</span><b>75%</b></div>
-        <div class="side-row"><span>Final quiz pass</span><b>80%</b></div>
-      </div><div class="notice">Trial build: all 24 categories are open. Only Stage 1 and Stage 2 can be entered. Progress is saved in this browser on this device.</div></aside>
-    </div>
-  </section>
-
-  <section id="topicPage" class="panel hidden">
-    <button class="back" onclick="showHome()">← Back to journey</button>
-    <div class="topic-head"><div class="fruit-art" id="topicEmoji">🐶</div><div><div class="muted" id="topicNo">TOPIC 01</div><h2 id="topicTitle" style="margin:2px 0">Animals</h2><div class="muted" id="topicMeta">Vocabulary collection • 12 learning stages</div></div></div>
-    <div class="notice"><b>Free category access:</b> You can open every vocabulary category at any time. For this trial version, only Stage 1 and Stage 2 are available. Stages 3–12 show as locked previews.</div>
-    <div id="activityGroups"></div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="primary" id="finalBtn" disabled title="Available in the next development phase">🔒 Final Quiz (coming later)</button><button class="outline" onclick="openWord()">📖 Preview vocabulary</button></div>
-  </section>
-
-  <section id="activityPage" class="panel hidden">
-    <button class="back" onclick="showTopic()">← Back to activities</button>
-    <div class="muted" id="activityGroupLabel">GROUP 1 · LEARN</div><h2 id="activityTitle">Look & Learn</h2>
-    <div id="activityBody"></div>
-    <div style="display:flex;gap:10px;margin-top:18px"><button class="outline" onclick="showTopic()">Back</button><button class="green" id="completeActivity" onclick="completeCurrentActivity()">Mark activity complete ✓</button></div>
-  </section>
-
-  <section id="pronPage" class="panel hidden">
-    <button class="back" onclick="showTopic()">← Back to activities</button>
-    <div class="muted">ACTIVITY 03 · RECORD & COMPARE</div>
-    <h2>Practice your pronunciation</h2>
-    <div class="wordcard">
-      <div class="wordpic" id="pronEmoji">🍎</div><p class="word" id="pronWord">Apple</p><div class="ipa" id="pronIPA">/ˈæp.əl/</div>
-      <button class="soft" onclick="speakTarget()">🔊 Listen to standard pronunciation</button>
-    </div>
-    <div class="recordbox">
-      <h3>🎙️ Your recording</h3>
-      <div class="muted" style="font-size:13px;margin-bottom:10px">Use a quiet room. Keep the phone about 15–20 cm from your mouth. Say the word naturally once, then stop.</div>
-      <label for="accentChoice" class="muted" style="font-size:13px">Reference accent</label>
-      <select id="accentChoice" onchange="speakTarget()" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:12px;margin:5px 0 12px;background:white">
-        <option value="en-US">American English</option><option value="en-GB">British English</option>
-      </select>
-      <div class="record-actions"><button class="green" id="recordBtn" onclick="startRecording()">● Record</button><button class="outline" id="stopBtn" onclick="stopRecording()" disabled>■ Stop</button><button class="soft" id="playBtn" onclick="playRecording()" disabled>▶ Play my voice</button></div>
-      <div class="muted" style="font-size:12px;margin-top:12px">Microphone input level</div>
-      <div class="meter"><i id="micMeter"></i></div>
-      <div class="status" id="recordStatus" role="status">Ready. Allow microphone access when your browser asks.</div>
-      <div id="recordQuality" class="quality">Recording quality check will appear here.</div>
-      <audio id="audioPlayback" controls class="hidden" style="width:100%;margin-top:12px"></audio>
-    </div>
-    <div class="scorebox"><div class="muted">Pronunciation assessment</div><div class="scorebig">Waiting for assessment engine</div><div class="muted" style="font-size:12px">Passing target: 75% · Unlimited attempts · No penalty for accent variation</div></div>
-    <div class="notice"><b>Accuracy first:</b> the website now checks whether the microphone captured a clear, long-enough recording. It does not pretend that microphone volume is pronunciation accuracy. A real pronunciation score will only appear after connecting a validated phoneme-level assessment engine with reference audio.</div>
-  </section>
-
-  <section id="quizPage" class="panel hidden">
-    <button class="back" onclick="showTopic()">← Back to topic</button><div class="muted">FINAL QUIZ</div><h2>Topic completion check</h2>
-    <p>This prototype uses a sample question. The full version will draw questions from the topic's vocabulary.</p>
-    <div class="meaning"><b>Which word means “ໝາກແອັບເປິ້ນ”?</b></div>
-    <div style="display:grid;gap:8px"><button class="outline" onclick="answerQuiz(false)">Banana</button><button class="outline" onclick="answerQuiz(true)">Apple</button><button class="outline" onclick="answerQuiz(false)">Orange</button></div>
-    <div id="quizResult" class="status">Choose one answer.</div>
-  </section>
-
-  <section id="wordPage" class="panel hidden">
-    <button class="back" onclick="showTopic()">← Back to topic</button><h2>Vocabulary preview</h2>
-    <div class="wordcard"><div class="wordpic">🍎</div><p class="word">Apple</p><div class="ipa">/ˈæp.əl/</div><div class="meaning"><b>Lao meaning</b><br>ໝາກແອັບເປິ້ນ<br><br><b>Example</b><br>I eat an apple.</div><button class="soft" onclick="speakTarget()">🔊 Listen</button></div>
-  </section>
-
-  <div class="footer">DUCK ENGLISH CLASS · DUCK ENGLISH PRACTICE · GitHub Pages trial build</div>
-</div>
-<script src="https://aka.ms/csspeech/jsbrowserpackageraw"></script>
+<script src="https://aka.ms/csspeech/jsbrowserpackageraw"></script><script src="config.js"></script>
+</head><body>
+<header><div class="brand"><div class="duck">🦆</div><div><h1>DUCK ENGLISH PRACTICE</h1><p>Duck English Class · Learn • Listen • Speak • Play</p></div></div>
+<nav><button class="active" data-page="home">Home</button><button data-page="custom">My Vocabulary</button><button data-page="progress">My Progress</button></nav></header>
+<main>
+<section id="home"><div class="hero"><div><h2>Welcome to Duck English Practice!</h2><div class="muted">Choose any vocabulary category. Categories are never locked.</div><div class="small">Complete practice stages to unlock the next learning group.</div></div><div class="stats"><div class="stat"><b>24</b><span class="small">Topics</span></div><div class="stat"><b>12</b><span class="small">Stages</span></div><div class="stat"><b id="xp">0</b><span class="small">XP</span></div></div></div><h2 class="section">Choose a vocabulary category</h2><div id="topics" class="grid"></div></section>
+<section id="topicPage" class="hidden"><button onclick="showHome()">← All categories</button><div class="hero" style="margin-top:12px"><div><div class="small" id="topicNo"></div><h2 id="topicTitle"></h2><div class="muted">Category access always open</div></div><div class="stat"><b id="doneCount">0/12</b><span class="small">Stages passed</span></div></div><div id="groups"></div><div id="finalBox" class="card hidden"><h3>🏆 Final Quiz</h3><p>Pass with at least 80% to complete this category.</p><button class="primary" onclick="startFinalQuiz()">Start Final Quiz</button></div></section>
+<section id="activityPage" class="hidden"><div class="lesson card"><button onclick="showTopic()">← Back to activities</button><div class="small" id="groupName" style="margin-top:15px"></div><h2 id="activityTitle"></h2><div id="activityBody"></div><div class="navrow"><button id="prevBtn" onclick="moveWord(-1)">← Back</button><button id="nextBtn" class="primary-blue" onclick="moveWord(1)">Next →</button></div><div class="actions"><button onclick="showTopic()">Exit activity</button><button id="completeBtn" class="primary" onclick="completeActivity()">Mark activity complete ✓</button></div></div></section>
+<section id="custom" class="hidden"><h2>My Own Vocabulary</h2><div class="card"><p class="muted">Create your own vocabulary set. Each word can be practised through the 12 stages.</p><div class="toolbar"><input id="setName" placeholder="Set name"><button class="primary" onclick="createSet()">Create set</button></div><div id="sets"></div><div id="setWords"></div></div></section>
+<section id="progress" class="hidden"><h2>My Progress</h2><div id="progressData" class="grid"></div><div class="card" style="margin-top:12px"><h3>Backup student data</h3><div class="actions"><button onclick="exportData()">Export JSON</button><label class="btn">Import JSON<input type="file" accept="application/json" onchange="importData(event)" hidden></label></div></div></section>
+</main><footer>DUCK ENGLISH CLASS · DUCK ENGLISH PRACTICE · Student progress is saved on this device.</footer>
 <script>
-const topics=[
- ["Animals","🐶"],["Fruits","🍎"],["Vegetables","🥕"],["Colors","🎨"],["Numbers","🔢"],["Family","👨‍👩‍👧"],["Body Parts","🖐️"],["Food & Drinks","🥛"],["School","🎒"],["Classroom Objects","✏️"],["Clothes","👕"],["House","🏠"],["Jobs","👩‍⚕️"],["Transportation","🚌"],["Weather","🌦️"],["Nature","🌳"],["Sports","⚽"],["Daily Activities","⏰"],["Feelings","😊"],["Places","🏞️"],["Shapes","🔺"],["Insects","🦋"],["Adjectives","🌈"],["Action Verbs","🏃"]
-];
-const groups=[
- {name:"Group 1 · Learning",need:2,items:[["Look & Learn","📖","Learn the picture, word, IPA, Lao meaning and example."],["Listen & Repeat","🎧","Listen to the standard audio and repeat at your own pace."],["Record & Compare","🎙️","Record your voice, replay it, and compare with the reference. Passing target: 75%."],["Picture Recognition","🖼️","Choose the correct word for the picture."]]},
- {name:"Group 2 · Practice",need:2,items:[["Word Quiz","❓","Choose the correct meaning or word."],["Word Puzzle","🧩","Arrange letters to spell the word."],["Matching Game","🔗","Match pictures, English words and meanings."],["Word Hunt","🔎","Find vocabulary hidden in a letter grid."],["Missing Letters","🔤","Complete words with missing letters."]]},
- {name:"Group 3 · Mastery",need:1,items:[["Memory Challenge","🧠","Recall and type the word without seeing it first."],["Make a Sentence","✍️","Use the vocabulary word in your own sentence."],["Real Life Challenge","💬","Answer a practical question using the new vocabulary."]]}
-];
-let current=0, selectedActivity=null, recording=null, chunks=[], audioUrl=null;
-let state=JSON.parse(localStorage.getItem("duckDemoState")||'{"completedTopics":[],"activities":{},"xp":0}');
-if(!state.activities) state.activities={};
-if(!Array.isArray(state.completedTopics)) state.completedTopics=[];
-if(typeof state.xp!=="number") state.xp=0;
-function save(){try{localStorage.setItem("duckDemoState",JSON.stringify(state))}catch(e){}}
-function isUnlocked(i){return true;} // Every vocabulary category is always available.
-function renderJourney(){
- const el=document.getElementById("journey");el.innerHTML="";
- topics.forEach((t,i)=>{
-   let div=document.createElement("div");
-   div.className="topic";
-   div.setAttribute("role","button");
-   div.setAttribute("tabindex","0");
-   div.innerHTML=`<div class="num">${String(i+1).padStart(2,"0")}</div><div class="topic-info"><b>${t[1]} ${t[0]}</b><small>Open category · Choose your own learning pace</small></div><span class="pill now">Open</span>`;
-   const go=()=>{current=i;showTopic()};
-   div.onclick=go;
-   div.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}};
-   el.appendChild(div);
- });
- document.getElementById("currentTopic").textContent="Choose any category";
- document.getElementById("xp").textContent=state.xp+" XP";
-}
-function hideAll(){["home","topicPage","activityPage","pronPage","quizPage","wordPage"].forEach(id=>document.getElementById(id).classList.add("hidden"))}
-function showHome(){hideAll();document.getElementById("home").classList.remove("hidden");renderJourney()}
-function showTopic(){hideAll();document.getElementById("topicPage").classList.remove("hidden");renderTopic()}
-function renderTopic(){
- const t=topics[current];
- document.getElementById("topicEmoji").textContent=t[1];
- document.getElementById("topicTitle").textContent=t[0];
- document.getElementById("topicNo").textContent="CATEGORY "+String(current+1).padStart(2,"0");
- document.getElementById("topicMeta").textContent="12 practice stages · Category access always open";
- document.getElementById("passedCount").textContent=getDone()+"/12";
- let wrap=document.getElementById("activityGroups");wrap.innerHTML="";
- let idx=0;
- groups.forEach((g,gi)=>{
-   let sec=document.createElement("div");sec.className="group";
-   sec.innerHTML=`<div class="group-head"><b>${g.name}</b><span class="pill">${g.items.length} stages</span></div><div class="activity-grid"></div>`;
-   let grid=sec.querySelector(".activity-grid");
-   g.items.forEach((a,j)=>{
-     const number=idx+1, available=number<=2, done=isDone(gi,j);
-     let card=document.createElement("div");
-     card.className="activity "+(done?"selected ":"")+(available?"":"locked");
-     card.setAttribute("aria-disabled",available?"false":"true");
-     card.innerHTML=`<span class="ico">${available?a[1]:"🔒"}</span><div><b>${String(number).padStart(2,"0")}. ${a[0]}</b><small>${done?"Completed · Replay anytime":available?"Available in trial version":"Locked · Coming in the next stage"}</small></div>`;
-     if(available) card.onclick=()=>openActivity(gi,j,a);
-     grid.appendChild(card);idx++;
-   });
-   wrap.appendChild(sec);
- });
- document.getElementById("finalBtn").disabled=true;
- document.getElementById("finalBtn").textContent="🔒 Final Quiz · Coming in a later version";
-}
-function key(gi,j){return current+"-"+gi+"-"+j}
-function isDone(gi,j){return !!state.activities[key(gi,j)]}
-function getDone(){return groups.reduce((n,g,gi)=>n+g.items.filter((_,j)=>isDone(gi,j)).length,0)}
-
-const vocabularyByTopic = {
-  "Animals": [{"word": "Dog", "ipa": "/dɔːɡ/", "lo": "ໝາ", "emoji": "🐶", "example": "The dog is friendly.", "translation": "ໝາໂຕນີ້ເປັນມິດ."}, {"word": "Cat", "ipa": "/kæt/", "lo": "ແມວ", "emoji": "🐱", "example": "The cat is sleeping.", "translation": "ແມວກຳລັງນອນ."}, {"word": "Bird", "ipa": "/bɜːrd/", "lo": "ນົກ", "emoji": "🐦", "example": "A bird can fly.", "translation": "ນົກສາມາດບິນໄດ້."}, {"word": "Fish", "ipa": "/fɪʃ/", "lo": "ປາ", "emoji": "🐟", "example": "The fish swims in the water.", "translation": "ປາລອຍຢູ່ໃນນ້ຳ."}, {"word": "Cow", "ipa": "/kaʊ/", "lo": "ງົວ", "emoji": "🐄", "example": "The cow eats grass.", "translation": "ງົວກິນຫຍ້າ."}, {"word": "Horse", "ipa": "/hɔːrs/", "lo": "ມ້າ", "emoji": "🐎", "example": "The horse runs fast.", "translation": "ມ້າແລ່ນໄວ."}, {"word": "Pig", "ipa": "/pɪɡ/", "lo": "ໝູ", "emoji": "🐖", "example": "The pig is pink.", "translation": "ໝູມີສີບົວ."}, {"word": "Chicken", "ipa": "/ˈtʃɪk.ɪn/", "lo": "ໄກ່", "emoji": "🐓", "example": "The chicken lays eggs.", "translation": "ໄກ່ອອກໄຂ່."}, {"word": "Duck", "ipa": "/dʌk/", "lo": "ເປັດ", "emoji": "🦆", "example": "The duck can swim.", "translation": "ເປັດສາມາດລອຍນ້ຳໄດ້."}, {"word": "Sheep", "ipa": "/ʃiːp/", "lo": "ແກະ", "emoji": "🐑", "example": "The sheep has soft wool.", "translation": "ແກະມີຂົນອ່ອນນຸ້ມ."}, {"word": "Goat", "ipa": "/ɡoʊt/", "lo": "ແບ້", "emoji": "🐐", "example": "The goat is eating leaves.", "translation": "ແບ້ກຳລັງກິນໃບໄມ້."}, {"word": "Rabbit", "ipa": "/ˈræb.ɪt/", "lo": "ກະຕ່າຍ", "emoji": "🐰", "example": "The rabbit has long ears.", "translation": "ກະຕ່າຍມີຫູຍາວ."}, {"word": "Mouse", "ipa": "/maʊs/", "lo": "ໜູ", "emoji": "🐭", "example": "The mouse is small.", "translation": "ໜູໂຕນ້ອຍ."}, {"word": "Elephant", "ipa": "/ˈel.ɪ.fənt/", "lo": "ຊ້າງ", "emoji": "🐘", "example": "The elephant has a long trunk.", "translation": "ຊ້າງມີງວງຍາວ."}, {"word": "Lion", "ipa": "/ˈlaɪ.ən/", "lo": "ສິງໂຕ", "emoji": "🦁", "example": "The lion is strong.", "translation": "ສິງໂຕແຂງແຮງ."}, {"word": "Tiger", "ipa": "/ˈtaɪ.ɡər/", "lo": "ເສືອ", "emoji": "🐯", "example": "The tiger has stripes.", "translation": "ເສືອມີລາຍຂີດ."}, {"word": "Monkey", "ipa": "/ˈmʌŋ.ki/", "lo": "ລິງ", "emoji": "🐒", "example": "The monkey climbs trees.", "translation": "ລິງປີນຕົ້ນໄມ້."}, {"word": "Bear", "ipa": "/ber/", "lo": "ໝີ", "emoji": "🐻", "example": "The bear is looking for food.", "translation": "ໝີກຳລັງຊອກຫາອາຫານ."}, {"word": "Deer", "ipa": "/dɪr/", "lo": "ກວາງ", "emoji": "🦌", "example": "A deer runs through the forest.", "translation": "ກວາງແລ່ນຜ່ານປ່າ."}, {"word": "Fox", "ipa": "/fɑːks/", "lo": "ໝາຈອກ", "emoji": "🦊", "example": "The fox has a bushy tail.", "translation": "ໝາຈອກມີຫາງຟູ."}, {"word": "Wolf", "ipa": "/wʊlf/", "lo": "ໝາປ່າ", "emoji": "🐺", "example": "The wolf lives in the wild.", "translation": "ໝາປ່າອາໄສຢູ່ໃນທຳມະຊາດ."}, {"word": "Frog", "ipa": "/frɑːɡ/", "lo": "ກົບ", "emoji": "🐸", "example": "The frog jumps high.", "translation": "ກົບໂດດສູງ."}, {"word": "Snake", "ipa": "/sneɪk/", "lo": "ງູ", "emoji": "🐍", "example": "The snake is long.", "translation": "ງູມີລຳຕົວຍາວ."}, {"word": "Turtle", "ipa": "/ˈtɜːr.təl/", "lo": "ເຕົ່າ", "emoji": "🐢", "example": "The turtle moves slowly.", "translation": "ເຕົ່າເຄື່ອນທີ່ຊ້າ."}, {"word": "Butterfly", "ipa": "/ˈbʌt.ər.flaɪ/", "lo": "ຜີເສື້ອ", "emoji": "🦋", "example": "The butterfly has colorful wings.", "translation": "ຜີເສື້ອມີປີກຫຼາຍສີ."}]
-};
-function currentVocabulary(){
- const title=topics[current][0];
- return vocabularyByTopic[title] || [];
-}
-function speakLessonWord(){
- const list=currentVocabulary();const item=list[lessonIndex];if(!item)return;
- if(!("speechSynthesis" in window)){alert("Audio playback is not supported in this browser.");return;}
- speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(item.word);
- u.lang=document.getElementById("accentChoice")?.value||"en-US";u.rate=.82;speechSynthesis.speak(u);
-}
-let lessonIndex=0;
-
-let assessmentRecognizer=null;
-let assessmentBusy=false;
-
-let learnerRecorder=null, learnerMicStream=null, learnerAudioChunks=[], learnerAudioUrl=null;
-async function recordLearnerVoice(){
- const status=document.getElementById("assessStatus");
- const recordBtn=document.getElementById("recordVoiceBtn");
- const stopBtn=document.getElementById("stopVoiceBtn");
- const playBtn=document.getElementById("playVoiceBtn");
- try{
-  if(!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder){
-   status.textContent="Microphone recording is not supported in this browser. Use Chrome on the HTTPS website.";
-   return;
-  }
-  learnerMicStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
-  learnerAudioChunks=[];
-  const options={};
-  if(MediaRecorder.isTypeSupported("audio/webm;codecs=opus")) options.mimeType="audio/webm;codecs=opus";
-  learnerRecorder=new MediaRecorder(learnerMicStream,options);
-  learnerRecorder.ondataavailable=e=>{if(e.data.size)learnerAudioChunks.push(e.data)};
-  learnerRecorder.onstop=()=>{
-   const blob=new Blob(learnerAudioChunks,{type:learnerRecorder.mimeType||"audio/webm"});
-   if(learnerAudioUrl)URL.revokeObjectURL(learnerAudioUrl);
-   learnerAudioUrl=URL.createObjectURL(blob);
-   const audio=document.getElementById("learnerVoicePlayback");
-   audio.src=learnerAudioUrl;audio.classList.remove("hidden");
-   playBtn.disabled=false;
-   learnerMicStream?.getTracks().forEach(t=>t.stop());learnerMicStream=null;
-   recordBtn.disabled=false;stopBtn.disabled=true;
-   status.textContent="Recording saved. Press Play to hear your voice. A pronunciation score requires the connected assessment service.";
-  };
-  learnerRecorder.start(200);
-  recordBtn.disabled=true;stopBtn.disabled=false;playBtn.disabled=true;
-  status.textContent="Recording… say the word clearly, then press Stop.";
- }catch(err){
-  learnerMicStream?.getTracks().forEach(t=>t.stop());learnerMicStream=null;
-  recordBtn.disabled=false;stopBtn.disabled=true;
-  status.textContent="Could not access microphone. Allow microphone permission and try again.";
- }
-}
-function stopLearnerVoice(){
- if(learnerRecorder&&learnerRecorder.state!=="inactive")learnerRecorder.stop();
-}
-function playLearnerVoice(){
- const audio=document.getElementById("learnerVoicePlayback");
- if(audio?.src)audio.play();
-}
-
-function assessmentMarkup(){
- return `<div class="assess-panel">
-   <b>🎙️ Speak and practice</b>
-   <div class="muted" style="font-size:12px;margin-top:3px">Listen to the model, record your voice, and play it back. A real score appears after the assessment service is connected.</div>
-   <div class="assess-actions">
-    <button class="soft" onclick="speakLessonWord()">🔊 Listen</button>
-    <button class="green" id="recordVoiceBtn" onclick="recordLearnerVoice()">● Record</button>
-    <button class="outline" id="stopVoiceBtn" onclick="stopLearnerVoice()" disabled>■ Stop</button>
-    <button class="outline" id="playVoiceBtn" onclick="playLearnerVoice()" disabled>▶ Play</button>
-   </div>
-   <audio id="learnerVoicePlayback" class="hidden" controls style="width:100%;margin-top:8px"></audio>
-   <div class="assess-actions">
-    <button class="primary" id="assessBtn" onclick="startPronunciationAssessment()">Check pronunciation score</button>
-   </div>
-   <div id="assessStatus" class="assess-status">Ready when you are. Microphone access requires HTTPS.</div>
-   <div id="assessResult" class="assess-result">
-    <div class="assess-score" id="assessScore">--%</div>
-    <div class="assess-feedback" id="assessFeedback"></div>
-   </div>
-  </div>`;
-}
-async function startPronunciationAssessment(){
- if(assessmentBusy)return;
- const item=currentVocabulary()[lessonIndex];
- const status=document.getElementById("assessStatus");
- const btn=document.getElementById("assessBtn");
- const result=document.getElementById("assessResult");
- if(!item)return;
- if(location.hostname.endsWith("github.io") || location.protocol==="file:"){
-  status.textContent="Trial mode: recording and playback work here, but GitHub Pages cannot run the scoring backend. Deploy server.js to a Node.js host and configure Azure Speech to enable real percentages.";
-  return;
- }
- if(!window.SpeechSDK){
-  status.textContent="Speech assessment library did not load. Check your internet connection and reload.";
-  return;
- }
- assessmentBusy=true;btn.disabled=true;result.style.display="none";
- status.textContent="Connecting to pronunciation assessment…";
- try{
-  const tokenResponse=await fetch("/api/speech-token",{method:"GET",cache:"no-store"});
-  if(!tokenResponse.ok)throw new Error(tokenResponse.status===404?"Assessment service is not connected yet. Deploy the included backend and add your Azure Speech credentials.":"Could not obtain a speech assessment token.");
-  const tokenData=await tokenResponse.json();
-  if(!tokenData.token||!tokenData.region)throw new Error("Speech service configuration is incomplete.");
-  const speechConfig=SpeechSDK.SpeechConfig.fromAuthorizationToken(tokenData.token,tokenData.region);
-  speechConfig.speechRecognitionLanguage="en-US";
-  const audioConfig=SpeechSDK.AudioConfig.fromDefaultMicrophoneInput();
-  const recognizer=new SpeechSDK.SpeechRecognizer(speechConfig,audioConfig);
-  const paConfig=new SpeechSDK.PronunciationAssessmentConfig(
-    item.word,
-    SpeechSDK.PronunciationAssessmentGradingSystem.HundredMark,
-    SpeechSDK.PronunciationAssessmentGranularity.Phoneme,
-    true
-  );
-  paConfig.phonemeAlphabet="IPA";
-  paConfig.enableMiscue=true;
-  paConfig.applyTo(recognizer);
-  assessmentRecognizer=recognizer;
-  status.textContent="🎙️ Listening… say: "+item.word;
-  recognizer.recognizeOnceAsync(resultObj=>{
-    try{
-      if(resultObj.reason===SpeechSDK.ResultReason.RecognizedSpeech){
-        const pa=SpeechSDK.PronunciationAssessmentResult.fromResult(resultObj);
-        const score=Number(pa.accuracyScore);
-        const scoreEl=document.getElementById("assessScore");
-        const feedback=document.getElementById("assessFeedback");
-        const panel=document.getElementById("assessResult");
-        if(Number.isFinite(score)){
-          scoreEl.textContent=Math.round(score)+"%";
-          feedback.textContent=score>=75?"Great work! Your pronunciation reached the 75% practice target.":"Keep practicing. Listen to the model and try again.";
-          panel.style.display="block";
-          status.textContent="Assessment complete. You can try again as many times as you like.";
-        }else{
-          status.textContent="The assessment did not return a reliable score. Please try again.";
-        }
-      }else if(resultObj.reason===SpeechSDK.ResultReason.NoMatch){
-        status.textContent="The system could not hear a clear word. Move closer to the microphone and try again.";
-      }else{
-        status.textContent="The assessment could not finish. Please try again.";
-      }
-    }catch(e){status.textContent="Could not read the assessment result. Please try again.";}
-    finally{
-      recognizer.close();assessmentRecognizer=null;assessmentBusy=false;btn.disabled=false;
-    }
-  },err=>{
-    status.textContent="Microphone or assessment error: "+String(err).slice(0,180);
-    recognizer.close();assessmentRecognizer=null;assessmentBusy=false;btn.disabled=false;
-  });
- }catch(e){
-  status.textContent=e.message||"Assessment service unavailable.";
-  assessmentBusy=false;btn.disabled=false;
- }
-}
-
-function renderLesson(){
- const list=currentVocabulary(), item=list[lessonIndex];
- const body=document.getElementById("activityBody");
- if(!list.length){
-  body.innerHTML=`<div class="wordcard"><div class="wordpic">${topics[current][1]}</div><p class="word">${topics[current][0]}</p><div class="meaning">The vocabulary list for this category is being prepared. The category remains open and is not locked.</div></div>`;
-  document.getElementById("completeActivity").disabled=true;
-  return;
- }
- document.getElementById("completeActivity").disabled=(lessonIndex!==list.length-1);
- const pct=Math.round(((lessonIndex+1)/list.length)*100);
- body.innerHTML=`
- <div class="lesson-shell">
-  <div class="lesson-top"><span>WORD ${lessonIndex+1} OF ${list.length}</span><span>${pct}% completed</span></div>
-  <div class="lesson-progress"><span style="width:${pct}%"></span></div>
-  <div class="lesson-main">
-   <div class="lesson-picture" role="img" aria-label="${item.word}">${item.emoji}</div>
-   <div class="lesson-wordbox">
-    <div class="lesson-word">${item.word}</div>
-    <div class="lesson-ipa">${item.ipa}</div>
-    <button class="soft lesson-speak" onclick="speakLessonWord()">🔊 Listen</button>
-   </div>
-  </div>
-  ${selectedActivity && selectedActivity.gi===0 && selectedActivity.j===1 ? assessmentMarkup() : ""}
-  <div class="lesson-details">
-   <div class="lesson-meaning"><b>Lao Meaning</b><div class="lesson-translation">${item.lo}</div></div>
-   <div class="lesson-example"><b>Example</b><div class="example-en">${item.example}</div><div class="muted example-lo">${item.translation}</div></div>
-  </div>
-  <div class="lesson-actions">
-   <button class="outline" onclick="previousLessonWord()" ${lessonIndex===0?"disabled":""}>← Back</button>
-   <button class="primary" onclick="nextLessonWord()">${lessonIndex===list.length-1?"Finish":"Next →"}</button>
-  </div>
- </div>`;
-}
-function nextLessonWord(){
- const list=currentVocabulary();if(lessonIndex<list.length-1){lessonIndex++;renderLesson();window.scrollTo({top:0,behavior:"smooth"});}
- else{document.getElementById("activityBody").insertAdjacentHTML("beforeend",'<div class="notice" style="margin-top:16px">🎉 You have reviewed all 25 Animals vocabulary words. Press “Mark activity complete” to save your progress.</div>');}
-}
-function previousLessonWord(){if(lessonIndex>0){lessonIndex--;renderLesson();window.scrollTo({top:0,behavior:"smooth"});}}
-function openActivity(gi,j,a){
- const globalIndex=groups.slice(0,gi).reduce((n,g)=>n+g.items.length,0)+j+1;
- if(globalIndex>2)return;
- selectedActivity={gi,j,a};
- lessonIndex=0;
- hideAll();
- document.getElementById("activityPage").classList.remove("hidden");
- document.getElementById("activityGroupLabel").textContent=groups[gi].name.toUpperCase();
- document.getElementById("activityTitle").textContent=a[0];
- renderLesson();
- document.getElementById("completeActivity").textContent=isDone(gi,j)?"Completed ✓":"Finish all words to complete ✓";
-}
-function completeCurrentActivity(){if(!selectedActivity)return;let {gi,j}=selectedActivity;if(!isDone(gi,j)){state.activities[key(gi,j)]=true;state.xp+=10;save()}showTopic()}
-function openPron(){hideAll();document.getElementById("pronPage").classList.remove("hidden");document.getElementById("pronWord").textContent=current===1?"Apple":topics[current][0];document.getElementById("pronEmoji").textContent=current===1?"🍎":topics[current][1];document.getElementById("pronIPA").textContent=current===1?"/ˈæp.əl/":"Reference pronunciation to be added"}
-function speakTarget(){let word=document.getElementById("pronWord")?.textContent||"Apple";if("speechSynthesis"in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(word);u.lang=document.getElementById("accentChoice")?.value||"en-US";u.rate=.82;speechSynthesis.speak(u)}else alert("Speech playback is not supported in this browser.")}
-let audioContext=null, analyser=null, meterFrame=null, recordingStartedAt=0, maxMicLevel=0, sumMicLevel=0, micSamples=0, micStream=null;
-function setQuality(message,kind=""){let q=document.getElementById("recordQuality");q.className="quality "+kind;q.textContent=message}
-function monitorMic(){
- if(!analyser)return;
- const data=new Uint8Array(analyser.fftSize);analyser.getByteTimeDomainData(data);
- let sum=0;for(let i=0;i<data.length;i++){let v=(data[i]-128)/128;sum+=v*v}
- let rms=Math.sqrt(sum/data.length);let level=Math.min(100,Math.round(rms*300));
- document.getElementById("micMeter").style.width=level+"%";
- maxMicLevel=Math.max(maxMicLevel,rms);sumMicLevel+=rms;micSamples++;
- meterFrame=requestAnimationFrame(monitorMic);
-}
-async function startRecording(){
- if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){document.getElementById("recordStatus").textContent="Recording is not supported. Open this page in an up-to-date browser using HTTPS.";setQuality("Recording needs a supported browser and a secure HTTPS page.","bad");return}
- try{
-  micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}});
-  chunks=[];maxMicLevel=0;sumMicLevel=0;micSamples=0;recordingStartedAt=Date.now();
-  audioContext=new (window.AudioContext||window.webkitAudioContext)();
-  const source=audioContext.createMediaStreamSource(micStream);analyser=audioContext.createAnalyser();analyser.fftSize=2048;source.connect(analyser);
-  monitorMic();
-  let options={};if(MediaRecorder.isTypeSupported("audio/webm;codecs=opus"))options.mimeType="audio/webm;codecs=opus";
-  recording=new MediaRecorder(micStream,options);
-  recording.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-  recording.onstop=async()=>{
-   let duration=(Date.now()-recordingStartedAt)/1000;
-   let avg=micSamples?sumMicLevel/micSamples:0;
-   let blob=new Blob(chunks,{type:recording.mimeType||"audio/webm"});
-   if(audioUrl)URL.revokeObjectURL(audioUrl);
-   audioUrl=URL.createObjectURL(blob);
-   let audio=document.getElementById("audioPlayback");audio.src=audioUrl;audio.classList.remove("hidden");
-   document.getElementById("playBtn").disabled=false;
-   if(meterFrame)cancelAnimationFrame(meterFrame);meterFrame=null;
-   micStream?.getTracks().forEach(t=>t.stop());micStream=null;
-   if(audioContext){await audioContext.close();audioContext=null}analyser=null;
-   document.getElementById("micMeter").style.width=Math.min(100,Math.round(maxMicLevel*300))+"%";
-   if(duration<0.45){setQuality("Recording is too short. Please record again and hold the word naturally for about 1–3 seconds.","warn");document.getElementById("recordStatus").textContent="Audio saved, but it may be too short to assess."}
-   else if(maxMicLevel<0.012||avg<0.0025){setQuality("The microphone captured a very quiet signal. Move closer, check microphone permission/input, and try again.","bad");document.getElementById("recordStatus").textContent="Audio saved, but the voice level is too low."}
-   else if(maxMicLevel>0.75){setQuality("The signal may be clipping or distorted. Move the phone a little farther away and record again.","warn");document.getElementById("recordStatus").textContent="Audio saved. Check the playback for distortion."}
-   else{setQuality("Good audio capture detected. Listen to your recording before assessment.","good");document.getElementById("recordStatus").textContent="Recording saved successfully. You can replay it or record again."}
-  };
-  recording.start(200);
-  document.getElementById("recordBtn").disabled=true;document.getElementById("stopBtn").disabled=false;document.getElementById("playBtn").disabled=true;
-  document.getElementById("recordStatus").textContent="Recording… speak now. Press Stop when finished.";
-  setQuality("Listening to microphone input…","good");
- }catch(e){
-  document.getElementById("recordStatus").textContent="Microphone unavailable. Check browser permission, device settings, and use HTTPS.";
-  setQuality("Could not access the microphone. Allow microphone access for this website and try again.","bad");
- }
-}
-function stopRecording(){
- if(recording&&recording.state!=="inactive"){recording.stop();document.getElementById("recordBtn").disabled=false;document.getElementById("stopBtn").disabled=true}
-}
-function playRecording(){document.getElementById("audioPlayback").play()}
-function openQuiz(){hideAll();document.getElementById("quizPage").classList.remove("hidden");document.getElementById("quizResult").textContent="Choose one answer."}
-function answerQuiz(correct){let r=document.getElementById("quizResult");if(correct){if(!state.completedTopics.includes(current)){state.completedTopics.push(current);state.xp+=50;save()}r.textContent="Correct! Demo quiz passed. This topic is now completed and the next topic is unlocked.";r.style.color="green";document.getElementById("finalBtn").textContent="✓ Topic completed";document.getElementById("finalBtn").disabled=true;renderJourney()}else{r.textContent="Not quite. Review the word and try again.";r.style.color="#b34b52"}}
-function openWord(){hideAll();document.getElementById("wordPage").classList.remove("hidden")}
-renderJourney();
-</script>
-</body>
-</html>
+const topics=[["Animals", "🐶"], ["Fruits", "🍎"], ["Vegetables", "🥕"], ["Colors", "🎨"], ["Numbers", "🔢"], ["Family", "👨‍👩‍👧"], ["Body Parts", "🖐️"], ["Food & Drinks", "🥛"], ["School", "🎒"], ["Classroom Objects", "✏️"], ["Clothes", "👕"], ["House", "🏠"], ["Jobs", "👩‍⚕️"], ["Transportation", "🚌"], ["Weather", "🌦️"], ["Nature", "🌳"], ["Sports", "⚽"], ["Daily Activities", "⏰"], ["Feelings", "😊"], ["Places", "🏞️"], ["Shapes", "🔺"], ["Insects", "🦋"], ["Adjectives", "🌈"], ["Action Verbs", "🏃"]];
+const groups=[{"name": "Group 1 · Learning", "need": 2, "stages": [["Look & Learn", "📖"], ["Listen & Repeat", "🎧"], ["Record & Compare", "🎙️"], ["Picture Recognition", "🖼️"]]}, {"name": "Group 2 · Practice", "need": 2, "stages": [["Word Quiz", "❓"], ["Word Puzzle", "🧩"], ["Matching Game", "🔗"], ["Word Hunt", "🔎"], ["Missing Letters", "🔤"]]}, {"name": "Group 3 · Mastery", "need": 1, "stages": [["Memory Challenge", "🧠"], ["Make a Sentence", "✍️"], ["Real Life Challenge", "💬"]]}];
+const vocab={"Animals": [{"word": "Dog", "ipa": "/dɔːɡ/", "lo": "ໝາ", "emoji": "🐶", "example": "The dog is friendly.", "translation": "ໝາໂຕນີ້ເປັນມິດ."}, {"word": "Cat", "ipa": "/kæt/", "lo": "ແມວ", "emoji": "🐱", "example": "The cat is sleeping.", "translation": "ແມວກຳລັງນອນ."}, {"word": "Bird", "ipa": "/bɜːrd/", "lo": "ນົກ", "emoji": "🐦", "example": "A bird can fly.", "translation": "ນົກສາມາດບິນໄດ້."}, {"word": "Fish", "ipa": "/fɪʃ/", "lo": "ປາ", "emoji": "🐟", "example": "The fish swims in the water.", "translation": "ປາລອຍຢູ່ໃນນ້ຳ."}, {"word": "Cow", "ipa": "/kaʊ/", "lo": "ງົວ", "emoji": "🐄", "example": "The cow eats grass.", "translation": "ງົວກິນຫຍ້າ."}, {"word": "Horse", "ipa": "/hɔːrs/", "lo": "ມ້າ", "emoji": "🐎", "example": "The horse runs fast.", "translation": "ມ້າແລ່ນໄວ."}, {"word": "Pig", "ipa": "/pɪɡ/", "lo": "ໝູ", "emoji": "🐖", "example": "The pig is pink.", "translation": "ໝູມີສີບົວ."}, {"word": "Chicken", "ipa": "/ˈtʃɪk.ɪn/", "lo": "ໄກ່", "emoji": "🐓", "example": "The chicken lays eggs.", "translation": "ໄກ່ອອກໄຂ່."}, {"word": "Duck", "ipa": "/dʌk/", "lo": "ເປັດ", "emoji": "🦆", "example": "The duck can swim.", "translation": "ເປັດສາມາດລອຍນ້ຳໄດ້."}, {"word": "Sheep", "ipa": "/ʃiːp/", "lo": "ແກະ", "emoji": "🐑", "example": "The sheep has soft wool.", "translation": "ແກະມີຂົນອ່ອນນຸ້ມ."}, {"word": "Goat", "ipa": "/ɡoʊt/", "lo": "ແບ້", "emoji": "🐐", "example": "The goat is eating leaves.", "translation": "ແບ້ກຳລັງກິນໃບໄມ້."}, {"word": "Rabbit", "ipa": "/ˈræb.ɪt/", "lo": "ກະຕ່າຍ", "emoji": "🐰", "example": "The rabbit has long ears.", "translation": "ກະຕ່າຍມີຫູຍາວ."}, {"word": "Mouse", "ipa": "/maʊs/", "lo": "ໜູ", "emoji": "🐭", "example": "The mouse is small.", "translation": "ໜູໂຕນ້ອຍ."}, {"word": "Elephant", "ipa": "/ˈel.ɪ.fənt/", "lo": "ຊ້າງ", "emoji": "🐘", "example": "The elephant has a long trunk.", "translation": "ຊ້າງມີງວງຍາວ."}, {"word": "Lion", "ipa": "/ˈlaɪ.ən/", "lo": "ສິງໂຕ", "emoji": "🦁", "example": "The lion is strong.", "translation": "ສິງໂຕແຂງແຮງ."}, {"word": "Tiger", "ipa": "/ˈtaɪ.ɡər/", "lo": "ເສືອ", "emoji": "🐯", "example": "The tiger has stripes.", "translation": "ເສືອມີລາຍຂີດ."}, {"word": "Monkey", "ipa": "/ˈmʌŋ.ki/", "lo": "ລິງ", "emoji": "🐒", "example": "The monkey climbs trees.", "translation": "ລິງປີນຕົ້ນໄມ້."}, {"word": "Bear", "ipa": "/ber/", "lo": "ໝີ", "emoji": "🐻", "example": "The bear is looking for food.", "translation": "ໝີກຳລັງຊອກຫາອາຫານ."}, {"word": "Deer", "ipa": "/dɪr/", "lo": "ກວາງ", "emoji": "🦌", "example": "A deer runs through the forest.", "translation": "ກວາງແລ່ນຜ່ານປ່າ."}, {"word": "Fox", "ipa": "/fɑːks/", "lo": "ໝາຈອກ", "emoji": "🦊", "example": "The fox has a bushy tail.", "translation": "ໝາຈອກມີຫາງຟູ."}, {"word": "Wolf", "ipa": "/wʊlf/", "lo": "ໝາປ່າ", "emoji": "🐺", "example": "The wolf lives in the wild.", "translation": "ໝາປ່າອາໄສຢູ່ໃນທຳມະຊາດ."}, {"word": "Frog", "ipa": "/frɑːɡ/", "lo": "ກົບ", "emoji": "🐸", "example": "The frog jumps high.", "translation": "ກົບໂດດສູງ."}, {"word": "Snake", "ipa": "/sneɪk/", "lo": "ງູ", "emoji": "🐍", "example": "The snake is long.", "translation": "ງູມີລຳຕົວຍາວ."}, {"word": "Turtle", "ipa": "/ˈtɜːr.təl/", "lo": "ເຕົ່າ", "emoji": "🐢", "example": "The turtle moves slowly.", "translation": "ເຕົ່າເຄື່ອນທີ່ຊ້າ."}, {"word": "Butterfly", "ipa": "/ˈbʌt.ər.flaɪ/", "lo": "ຜີເສື້ອ", "emoji": "🦋", "example": "The butterfly has colorful wings.", "translation": "ຜີເສື້ອມີປີກຫຼາຍສີ."}], "Family": [{"word": "Family", "ipa": "/ˈfæm.əl.i/", "lo": "ຄອບຄົວ", "emoji": "👨‍👩‍👧", "example": "My family is very kind.", "translation": "ຄອບຄົວຂອງຂ້ອຍໃຈດີຫຼາຍ."}, {"word": "Father", "ipa": "/ˈfɑː.ðər/", "lo": "ພໍ່", "emoji": "👨", "example": "My father works every day.", "translation": "ພໍ່ຂອງຂ້ອຍເຮັດວຽກທຸກມື້."}, {"word": "Mother", "ipa": "/ˈmʌð.ər/", "lo": "ແມ່", "emoji": "👩", "example": "My mother cooks dinner.", "translation": "ແມ່ຂອງຂ້ອຍແຕ່ງອາຫານຄ່ຳ."}, {"word": "Parents", "ipa": "/ˈper.ənts/", "lo": "ພໍ່ແມ່", "emoji": "👨‍👩", "example": "I love my parents.", "translation": "ຂ້ອຍຮັກພໍ່ແມ່ຂອງຂ້ອຍ."}, {"word": "Son", "ipa": "/sʌn/", "lo": "ລູກຊາຍ", "emoji": "👦", "example": "They have one son.", "translation": "ພວກເຂົາມີລູກຊາຍໜຶ່ງຄົນ."}, {"word": "Daughter", "ipa": "/ˈdɔː.tər/", "lo": "ລູກສາວ", "emoji": "👧", "example": "Their daughter is six years old.", "translation": "ລູກສາວຂອງພວກເຂົາອາຍຸຫົກປີ."}, {"word": "Brother", "ipa": "/ˈbrʌð.ər/", "lo": "ອ້າຍ / ນ້ອງຊາຍ", "emoji": "👦", "example": "My brother likes football.", "translation": "ອ້າຍ/ນ້ອງຊາຍຂອງຂ້ອຍມັກເຕະບານ."}, {"word": "Sister", "ipa": "/ˈsɪs.tər/", "lo": "ເອື້ອຍ / ນ້ອງສາວ", "emoji": "👧", "example": "My sister is a student.", "translation": "ເອື້ອຍ/ນ້ອງສາວຂອງຂ້ອຍເປັນນັກຮຽນ."}, {"word": "Grandfather", "ipa": "/ˈɡræn.fɑː.ðər/", "lo": "ພໍ່ຕູ້ / ປູ່ / ຕາ", "emoji": "👴", "example": "My grandfather tells stories.", "translation": "ພໍ່ຕູ້ຂອງຂ້ອຍເລົ່ານິທານ."}, {"word": "Grandmother", "ipa": "/ˈɡræn.mʌð.ər/", "lo": "ແມ່ຕູ້ / ຍ່າ / ຍາຍ", "emoji": "👵", "example": "My grandmother is kind.", "translation": "ແມ່ຕູ້ຂອງຂ້ອຍໃຈດີ."}, {"word": "Grandparents", "ipa": "/ˈɡræn.per.ənts/", "lo": "ພໍ່ຕູ້ແມ່ຕູ້", "emoji": "👴👵", "example": "I visit my grandparents.", "translation": "ຂ້ອຍໄປຢ້ຽມພໍ່ຕູ້ແມ່ຕູ້."}, {"word": "Grandson", "ipa": "/ˈɡræn.sʌn/", "lo": "ຫຼານຊາຍ", "emoji": "👦", "example": "He is their grandson.", "translation": "ລາວເປັນຫຼານຊາຍຂອງພວກເຂົາ."}, {"word": "Granddaughter", "ipa": "/ˈɡræn.dɔː.tər/", "lo": "ຫຼານສາວ", "emoji": "👧", "example": "She is my granddaughter.", "translation": "ນາງເປັນຫຼານສາວຂອງຂ້ອຍ."}, {"word": "Uncle", "ipa": "/ˈʌŋ.kəl/", "lo": "ລຸງ / ອາ / ນ້າ / ອາວ", "emoji": "👨", "example": "My uncle lives nearby.", "translation": "ລຸງຂອງຂ້ອຍອາໄສຢູ່ໃກ້ໆ."}, {"word": "Aunt", "ipa": "/ænt/", "lo": "ປ້າ / ອາ / ນ້າ / ອາ", "emoji": "👩", "example": "My aunt is a teacher.", "translation": "ປ້າຂອງຂ້ອຍເປັນຄູ."}, {"word": "Cousin", "ipa": "/ˈkʌz.ən/", "lo": "ລູກພີ່ລູກນ້ອງ", "emoji": "🧑", "example": "My cousin is my best friend.", "translation": "ລູກພີ່ລູກນ້ອງເປັນໝູ່ສະໜິດຂອງຂ້ອຍ."}, {"word": "Nephew", "ipa": "/ˈnef.juː/", "lo": "ຫຼານຊາຍ (ລູກຂອງອ້າຍນ້ອງ)", "emoji": "👦", "example": "My nephew is playing outside.", "translation": "ຫຼານຊາຍຂອງຂ້ອຍກຳລັງຫຼິ້ນຢູ່ຂ້າງນອກ."}, {"word": "Niece", "ipa": "/niːs/", "lo": "ຫຼານສາວ (ລູກຂອງອ້າຍນ້ອງ)", "emoji": "👧", "example": "My niece can sing.", "translation": "ຫຼານສາວຂອງຂ້ອຍຮ້ອງເພງໄດ້."}, {"word": "Husband", "ipa": "/ˈhʌz.bənd/", "lo": "ຜົວ", "emoji": "🤵", "example": "Her husband is a doctor.", "translation": "ຜົວຂອງນາງເປັນໝໍ."}, {"word": "Wife", "ipa": "/waɪf/", "lo": "ເມຍ", "emoji": "👰", "example": "His wife is very friendly.", "translation": "ເມຍຂອງລາວເປັນມິດຫຼາຍ."}, {"word": "Father-in-law", "ipa": "/ˈfɑː.ðər.ɪn.lɔː/", "lo": "ພໍ່ຂອງຜົວ ຫຼື ເມຍ", "emoji": "👴", "example": "My father-in-law is helpful.", "translation": "ພໍ່ຂອງຄູ່ສົມລົດຂ້ອຍມັກຊ່ວຍເຫຼືອ."}, {"word": "Mother-in-law", "ipa": "/ˈmʌð.ər.ɪn.lɔː/", "lo": "ແມ່ຂອງຜົວ ຫຼື ເມຍ", "emoji": "👵", "example": "My mother-in-law makes delicious food.", "translation": "ແມ່ຂອງຄູ່ສົມລົດຂ້ອຍເຮັດອາຫານແຊບ."}, {"word": "Brother-in-law", "ipa": "/ˈbrʌð.ər.ɪn.lɔː/", "lo": "ອ້າຍ / ນ້ອງຊາຍຂອງຄູ່ສົມລົດ ຫຼື ຜົວຂອງເອື້ອຍນ້ອງ", "emoji": "👨", "example": "My brother-in-law is funny.", "translation": "ອ້າຍເຂີຍ/ນ້ອງເຂີຍຂອງຂ້ອຍມ່ວນຊື່ນ."}, {"word": "Sister-in-law", "ipa": "/ˈsɪs.tər.ɪn.lɔː/", "lo": "ເອື້ອຍ / ນ້ອງສາວຂອງຄູ່ສົມລົດ ຫຼື ເມຍຂອງອ້າຍນ້ອງ", "emoji": "👩", "example": "My sister-in-law lives in Vientiane.", "translation": "ເອື້ອຍເຂີຍ/ນ້ອງເຂີຍຂອງຂ້ອຍຢູ່ວຽງຈັນ."}, {"word": "Baby", "ipa": "/ˈbeɪ.bi/", "lo": "ເດັກນ້ອຍ", "emoji": "👶", "example": "The baby is sleeping.", "translation": "ເດັກນ້ອຍກຳລັງນອນ."}], "Colors": [{"word": "Red", "ipa": "/red/", "lo": "ສີແດງ", "emoji": "🔴", "example": "The apple is red.", "translation": "ໝາກແອັບເປິນມີສີແດງ."}, {"word": "Blue", "ipa": "/bluː/", "lo": "ສີຟ້າ", "emoji": "🔵", "example": "The sky is blue.", "translation": "ທ້ອງຟ້າມີສີຟ້າ."}, {"word": "Yellow", "ipa": "/ˈjel.oʊ/", "lo": "ສີເຫຼືອງ", "emoji": "🟡", "example": "The sun is yellow.", "translation": "ດວງຕາເວັນມີສີເຫຼືອງ."}, {"word": "Green", "ipa": "/ɡriːn/", "lo": "ສີຂຽວ", "emoji": "🟢", "example": "The leaves are green.", "translation": "ໃບໄມ້ມີສີຂຽວ."}, {"word": "Black", "ipa": "/blæk/", "lo": "ສີດຳ", "emoji": "⚫", "example": "My shoes are black.", "translation": "ເກີບຂອງຂ້ອຍມີສີດຳ."}, {"word": "White", "ipa": "/waɪt/", "lo": "ສີຂາວ", "emoji": "⚪", "example": "The paper is white.", "translation": "ເຈ້ຍມີສີຂາວ."}, {"word": "Orange", "ipa": "/ˈɔːr.ɪndʒ/", "lo": "ສີສົ້ມ", "emoji": "🟠", "example": "The orange ball is bright.", "translation": "ບານສີສົ້ມສົດໃສ."}, {"word": "Purple", "ipa": "/ˈpɜːr.pəl/", "lo": "ສີມ່ວງ", "emoji": "🟣", "example": "She has a purple bag.", "translation": "ນາງມີກະເປົາສີມ່ວງ."}, {"word": "Pink", "ipa": "/pɪŋk/", "lo": "ສີບົວ", "emoji": "🩷", "example": "The flower is pink.", "translation": "ດອກໄມ້ມີສີບົວ."}, {"word": "Brown", "ipa": "/braʊn/", "lo": "ສີນ້ຳຕານ", "emoji": "🟤", "example": "The table is brown.", "translation": "ໂຕະມີສີນ້ຳຕານ."}, {"word": "Gray", "ipa": "/ɡreɪ/", "lo": "ສີເທົາ", "emoji": "🩶", "example": "The clouds are gray.", "translation": "ກ້ອນເມກມີສີເທົາ."}, {"word": "Gold", "ipa": "/ɡoʊld/", "lo": "ສີທອງ", "emoji": "🌟", "example": "The ring is gold.", "translation": "ແຫວນມີສີທອງ."}, {"word": "Silver", "ipa": "/ˈsɪl.vər/", "lo": "ສີເງິນ", "emoji": "🥈", "example": "This watch is silver.", "translation": "ໂມງເຮືອນນີ້ມີສີເງິນ."}, {"word": "Light blue", "ipa": "/ˌlaɪt ˈbluː/", "lo": "ສີຟ້າອ່ອນ", "emoji": "🩵", "example": "I like light blue.", "translation": "ຂ້ອຍມັກສີຟ້າອ່ອນ."}, {"word": "Dark blue", "ipa": "/ˌdɑːrk ˈbluː/", "lo": "ສີຟ້າເຂັ້ມ", "emoji": "🔷", "example": "His shirt is dark blue.", "translation": "ເສື້ອຂອງລາວມີສີຟ້າເຂັ້ມ."}, {"word": "Light green", "ipa": "/ˌlaɪt ˈɡriːn/", "lo": "ສີຂຽວອ່ອນ", "emoji": "🟩", "example": "The wall is light green.", "translation": "ຝາມີສີຂຽວອ່ອນ."}, {"word": "Dark green", "ipa": "/ˌdɑːrk ˈɡriːn/", "lo": "ສີຂຽວເຂັ້ມ", "emoji": "🌲", "example": "The forest is dark green.", "translation": "ປ່າມີສີຂຽວເຂັ້ມ."}, {"word": "Beige", "ipa": "/beɪʒ/", "lo": "ສີເບດ", "emoji": "🟫", "example": "The sofa is beige.", "translation": "ໂຊຟາມີສີເບດ."}, {"word": "Navy", "ipa": "/ˈneɪ.vi/", "lo": "ສີກົມທ່າ", "emoji": "🔹", "example": "He wears a navy jacket.", "translation": "ລາວໃສ່ເສື້ອກັນໜາວສີກົມທ່າ."}, {"word": "Turquoise", "ipa": "/ˈtɜːr.kɔɪz/", "lo": "ສີຟ້າຂຽວ", "emoji": "🩵", "example": "The sea looks turquoise.", "translation": "ທະເລເບິ່ງເປັນສີຟ້າຂຽວ."}, {"word": "Violet", "ipa": "/ˈvaɪə.lət/", "lo": "ສີມ່ວງອົມຟ້າ", "emoji": "💜", "example": "Violet is a beautiful color.", "translation": "ສີມ່ວງອົມຟ້າເປັນສີທີ່ງາມ."}, {"word": "Maroon", "ipa": "/məˈruːn/", "lo": "ສີແດງໝາກກ່ຳ", "emoji": "🟥", "example": "She bought a maroon dress.", "translation": "ນາງຊື້ຊຸດສີແດງໝາກກ່ຳ."}, {"word": "Cream", "ipa": "/kriːm/", "lo": "ສີຄຣີມ", "emoji": "🍦", "example": "The curtains are cream.", "translation": "ຜ້າມ່ານມີສີຄຣີມ."}, {"word": "Peach", "ipa": "/piːtʃ/", "lo": "ສີພີດ", "emoji": "🍑", "example": "The baby wears a peach shirt.", "translation": "ເດັກນ້ອຍໃສ່ເສື້ອສີພີດ."}, {"word": "Colorful", "ipa": "/ˈkʌl.ər.fəl/", "lo": "ມີຫຼາຍສີ", "emoji": "🌈", "example": "The rainbow is colorful.", "translation": "ຮຸ້ງມີຫຼາຍສີ."}]};
+let current=0, activeStage=0, wordIndex=0, activeWords=[], customSets=JSON.parse(localStorage.getItem('duckSets')||'[]');
+let state=JSON.parse(localStorage.getItem('duckV2State')||'{"done":{},"xp":0,"scores":{},"review":[]}');
+function save(){localStorage.setItem('duckV2State',JSON.stringify(state));localStorage.setItem('duckSets',JSON.stringify(customSets));}
+function key(stage){return `${current}:${stage}`;}
+function completed(stage){return !!state.done[key(stage)];}
+function groupFor(stage){return stage<4?0:stage<9?1:2}
+function groupUnlocked(stage){let g=groupFor(stage);if(g===0)return true;let start=g===1?0:4,end=g===1?4:9,need=g===1?2:2;return Array.from({length:end-start},(_,i)=>start+i).filter(completed).length>=need}
+function stagesDone(){return Array.from({length:12},(_,i)=>i).filter(completed).length}
+function showOnly(id){['home','topicPage','activityPage','custom','progress'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));}
+function showHome(){showOnly('home');renderTopics()}
+function showTopic(){showOnly('topicPage');renderTopic()}
+function renderTopics(){let el=document.getElementById('topics');el.innerHTML='';topics.forEach((t,i)=>{let d=document.createElement('button');d.className='topic';d.innerHTML=`<span class="emoji">${t[1]}</span><b>${t[0]}</b><small>Open category · ${vocab[t[0]]?.length||'Add'} words</small>`;d.onclick=()=>{current=i;showTopic()};el.append(d)});document.getElementById('xp').textContent=state.xp||0;}
+function renderTopic(){let t=topics[current];document.getElementById('topicNo').textContent='CATEGORY '+String(current+1).padStart(2,'0');document.getElementById('topicTitle').textContent=t[0];document.getElementById('doneCount').textContent=stagesDone()+'/12';let el=document.getElementById('groups');el.innerHTML='';let n=0;groups.forEach((g,gi)=>{let sec=document.createElement('div');sec.className='group';sec.innerHTML=`<div class="group-head">${g.name}<span class="pill">${g.stages.length} stages · need ${g.need}</span></div><div class="stage-grid"></div>`;g.stages.forEach((st,j)=>{let stage=n++,b=document.createElement('button');b.className='stage'+(groupUnlocked(stage)?'':' locked');b.innerHTML=`<span class="ico">${st[1]}</span><span><b>${String(stage+1).padStart(2,'0')}. ${st[0]}</b><small>${completed(stage)?'Passed ✓':groupUnlocked(stage)?'Available':'Locked · pass previous group'}</small></span>`;b.disabled=!groupUnlocked(stage);b.onclick=()=>openStage(stage);sec.querySelector('.stage-grid').append(b)});el.append(sec)});document.getElementById('finalBox').classList.toggle('hidden',!finalUnlocked());}
+function finalUnlocked(){return [0,1,2].every((g)=>{let start=g===0?0:g===1?4:9,end=g===0?4:g===1?9:12,need=groups[g].need;return Array.from({length:end-start},(_,i)=>start+i).filter(completed).length>=need})}
+function openStage(stage){if(!groupUnlocked(stage))return;activeStage=stage;wordIndex=0;activeWords=customSets.find(s=>s.active)?.words||vocab[topics[current][0]]||[];if(!activeWords.length){alert('This category is open, but its vocabulary list has not been added to this build yet. You can create a My Own Vocabulary set or choose a category with lessons.');return;}showOnly('activityPage');document.getElementById('groupName').textContent=groups[groupFor(stage)].name;document.getElementById('activityTitle').textContent=groups.flatMap(g=>g.stages)[stage][0];renderActivity();}
+function renderActivity(){let w=activeWords[wordIndex],el=document.getElementById('activityBody'),name=groups.flatMap(g=>g.stages)[activeStage][0];document.getElementById('prevBtn').disabled=wordIndex===0;document.getElementById('nextBtn').disabled=wordIndex===activeWords.length-1;let prog=Math.round((wordIndex+1)/activeWords.length*100);
+let head=`<div class="lesson-top"><span>WORD ${wordIndex+1} OF ${activeWords.length}</span><span>${prog}%</span></div><div class="progress"><span style="width:${prog}%"></span></div>`;
+let card=`<div class="wordrow"><div class="picture">${w.emoji||'📝'}</div><div><div class="word">${w.word}</div><div class="ipa">${w.ipa||''}</div><button onclick="speak('${esc(w.word)}')">🔊 Listen</button></div></div><div class="details"><div class="detail"><b>Lao Meaning</b>${w.lo}</div><div class="detail example"><b>Example</b>${w.example||`I can say ${w.word}.`}<div class="small">${w.translation||''}</div></div></div>`;
+let extra='';
+if(activeStage===0||activeStage===1)extra=`<div class="feedback">Study the picture, listen to the word, and read the example. Use Next to continue.</div>`;
+if(activeStage===2)extra=recordPanel(w);
+if(activeStage===3)extra=pictureGame(w);
+if(activeStage===4)extra=quizGame(w);
+if(activeStage===5)extra=puzzleGame(w);
+if(activeStage===6)extra=matchingGame(w);
+if(activeStage===7)extra=huntGame(w);
+if(activeStage===8)extra=missingGame(w);
+if(activeStage===9)extra=memoryGame(w);
+if(activeStage===10)extra=sentenceGame(w);
+if(activeStage===11)extra=realLifeGame(w);
+el.innerHTML=head+card+extra;document.getElementById('completeBtn').disabled=wordIndex!==activeWords.length-1;}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function speak(t){if(!('speechSynthesis'in window))return alert('Audio playback is not supported in this browser.');speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.82;speechSynthesis.speak(u);}
+function moveWord(d){wordIndex=Math.max(0,Math.min(activeWords.length-1,wordIndex+d));renderActivity();}
+function completeActivity(){if(wordIndex!==activeWords.length-1)return;state.done[key(activeStage)]=true;state.xp=(state.xp||0)+10;save();showTopic();}
+let mediaRecorder=null,recordedChunks=[],recordedUrl=null;
+function recordPanel(w){return `<div class="feedback"><b>Record & Compare</b><div class="actions"><button onclick="speak('${'${esc(w.word)}'}')">🔊 Standard voice</button><button onclick="recordOwnVoice()">🎙️ Record</button><button onclick="stopOwnVoice()">■ Stop</button><button onclick="startMicAssessment()">✓ Assess pronunciation</button></div><audio id="ownPlayback" controls class="hidden" style="width:100%"></audio><div id="speechStatus" class="small">Record and replay as often as you like. Real scoring needs the secure speech backend.</div><div id="speechScore"></div></div>`;}
+async function recordOwnVoice(){try{let stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});recordedChunks=[];mediaRecorder=new MediaRecorder(stream);mediaRecorder.ondataavailable=e=>{if(e.data.size)recordedChunks.push(e.data)};mediaRecorder.onstop=()=>{let blob=new Blob(recordedChunks,{type:mediaRecorder.mimeType||'audio/webm'});if(recordedUrl)URL.revokeObjectURL(recordedUrl);recordedUrl=URL.createObjectURL(blob);let a=document.getElementById('ownPlayback');a.src=recordedUrl;a.classList.remove('hidden');stream.getTracks().forEach(t=>t.stop());};mediaRecorder.start();document.getElementById('speechStatus').textContent='Recording… speak now.';}catch(e){document.getElementById('speechStatus').textContent='Microphone unavailable. Check browser permission and HTTPS.';}}
+function stopOwnVoice(){if(mediaRecorder&&mediaRecorder.state==='recording'){mediaRecorder.stop();document.getElementById('speechStatus').textContent='Recording stopped. Listen to your voice or assess pronunciation.';}}
+function pictureGame(w){let opts=shuffle([w,...activeWords.filter(x=>x.word!==w.word).slice(0,3)]);return `<div class="feedback"><b>Choose the correct picture word: ${w.emoji}</b><div class="exercise-options">${opts.map(x=>`<button class="option" onclick="answer(this,${JSON.stringify(x.word)},${JSON.stringify(w.word)})">${x.word}</button>`).join('')}</div><div id="gameFeedback"></div></div>`;}
+function quizGame(w){let opts=shuffle([w,...activeWords.filter(x=>x.word!==w.word).slice(0,3)]);return `<div class="feedback"><b>Which word means “${esc(w.lo)}”?</b><div class="exercise-options">${opts.map(x=>`<button class="option" onclick="answer(this,${JSON.stringify(x.word)},${JSON.stringify(w.word)})">${esc(x.word)}</button>`).join('')}</div><div id="gameFeedback"></div></div>`;}
+function puzzleGame(w){let letters=shuffle(w.word.replace(/\s/g,'').split(''));return `<div class="feedback"><b>Arrange the letters to spell the word.</b><div class="word">${letters.join(' · ')}</div><input id="puzzleAnswer" placeholder="Type the word"><button onclick="checkText('puzzleAnswer',${JSON.stringify(w.word)})">Check</button><div id="gameFeedback"></div></div>`;}
+function matchingGame(w){let opts=shuffle([w,...activeWords.filter(x=>x.word!==w.word).slice(0,3)]);return `<div class="feedback"><b>Match this meaning: ${esc(w.lo)}</b><div class="exercise-options">${opts.map(x=>`<button class="option" onclick="answer(this,${JSON.stringify(x.word)},${JSON.stringify(w.word)})">${esc(x.word)}</button>`).join('')}</div><div id="gameFeedback"></div></div>`;}
+function huntGame(w){let opts=shuffle([w,...activeWords.filter(x=>x.word!==w.word).slice(0,3)]);return `<div class="feedback"><b>Find the word for ${w.emoji} ${esc(w.lo)}.</b><div class="exercise-options">${opts.map(x=>`<button class="option" onclick="answer(this,${JSON.stringify(x.word)},${JSON.stringify(w.word)})">${esc(x.word)}</button>`).join('')}</div><div id="gameFeedback"></div></div>`;}
+function missingGame(w){let raw=w.word.replace(/\s/g,'');let hidden=raw.length>2?raw[0]+' _ '.repeat(Math.min(raw.length-2,6))+raw.slice(-1):raw;return `<div class="feedback"><b>Complete the missing letters: ${hidden}</b><input id="missingAnswer" placeholder="Type the complete word"><button onclick="checkText('missingAnswer',${JSON.stringify(w.word)})">Check</button><div id="gameFeedback"></div></div>`;}
+function memoryGame(w){return `<div class="feedback"><b>Remember this word: ${w.emoji} ${esc(w.lo)}</b><button onclick="this.nextElementSibling.classList.remove('hidden')">Reveal clue</button><p class="hidden">${esc(w.word)}</p><input id="memoryAnswer" placeholder="Type the English word"><button onclick="checkText('memoryAnswer',${JSON.stringify(w.word)})">Check</button><div id="gameFeedback"></div></div>`;}
+function sentenceGame(w){return `<div class="feedback"><b>Write a sentence using “${esc(w.word)}”.</b><input id="sentenceAnswer" placeholder="I see a ..."><button onclick="checkSentence()">Check sentence</button><div id="gameFeedback"></div></div>`;}
+function realLifeGame(w){return `<div class="feedback"><b>Real-life question: Where or when do you use “${esc(w.word)}”?</b><input id="realAnswer" placeholder="Write your answer"><button onclick="checkSentence()">Check answer</button><div id="gameFeedback"></div></div>`;}
+function shuffle(a){return a.sort(()=>Math.random()-.5)}
+function answer(btn,chosen,correct){let ok=chosen===correct;document.getElementById('gameFeedback').innerHTML=`<span class="${ok?'good':'bad'}">${ok?'Correct! +5 XP':'Not quite. Try again.'}</span>`;if(ok){state.xp=(state.xp||0)+5;save();}}
+function checkText(id,correct){let val=document.getElementById(id).value.trim().toLowerCase();let ok=val===correct.toLowerCase();document.getElementById('gameFeedback').innerHTML=ok?'<span class="good">Correct! Well done.</span>':'<span class="bad">Try again. Listen and check the spelling.</span>';if(ok){state.xp=(state.xp||0)+5;save();}}
+function checkSentence(){let v=(document.getElementById('sentenceAnswer')?.value||document.getElementById('realAnswer')?.value||'').trim();let ok=v.split(/\s+/).length>=3;document.getElementById('gameFeedback').innerHTML=ok?'<span class="good">Good effort! Your sentence is saved for practice.</span>':'<span class="bad">Please write a little more (at least 3 words).</span>';if(ok){state.xp=(state.xp||0)+5;save();}}
+let activeRecognizer=null;function startMicAssessment(){let el=document.getElementById('speechStatus');if(!window.SpeechSDK){el.textContent='Speech SDK could not load. Check internet connection.';return;}fetch((window.SPEECH_API_BASE||'')+'/api/speech-token').then(r=>{if(!r.ok)throw new Error('Speech backend is not configured.');return r.json()}).then(({token,region})=>{let cfg=SpeechSDK.SpeechConfig.fromAuthorizationToken(token,region);cfg.speechRecognitionLanguage='en-US';let audio=SpeechSDK.AudioConfig.fromDefaultMicrophoneInput();let rec=new SpeechSDK.SpeechRecognizer(cfg,audio);activeRecognizer=rec;let ref=activeWords[wordIndex].word;let pa=new SpeechSDK.PronunciationAssessmentConfig(ref,SpeechSDK.PronunciationAssessmentGradingSystem.HundredMark,SpeechSDK.PronunciationAssessmentGranularity.Phoneme,true);pa.applyTo(rec);el.textContent='Listening… Say the word clearly.';rec.recognizeOnceAsync(result=>{let raw=result.properties.getProperty(SpeechSDK.PropertyId.SpeechServiceResponse_JsonResult);rec.close();activeRecognizer=null;try{let data=JSON.parse(raw),n=data.NBest?.[0],score=n?.PronunciationAssessment?.AccuracyScore;if(typeof score!=='number')throw new Error('No reliable score was returned.');document.getElementById('speechScore').innerHTML=`<h3>${Math.round(score)}% ${score>=75?'✓ Passed':'Try again'}</h3><div class="small">Accuracy score from speech assessment. Retry is unlimited.</div>`;el.textContent='Recognized: '+(n?.Display||'');}catch(e){el.textContent='The speech was unclear or no score was returned. Please try again.';}},err=>{rec.close();activeRecognizer=null;el.textContent='Speech assessment failed: '+err;});}).catch(e=>el.textContent=e.message+' Deploy the Node backend and configure Azure keys first.');}
+function stopMicAssessment(){if(activeRecognizer){activeRecognizer.close();activeRecognizer=null;}let el=document.getElementById('speechStatus');if(el)el.textContent='Assessment stopped. You can try again.';}
+function finalUnlocked(){return [0,1,2].every((g)=>{let start=g===0?0:g===1?4:9,end=g===0?4:g===1?9:12;return Array.from({length:end-start},(_,i)=>i+start).filter(completed).length>=groups[g].need})}
+function startFinalQuiz(){if(!finalUnlocked())return;let pool=activeWords.slice(0,10),score=0,at=0;function next(){if(at>=pool.length){let pct=Math.round(score/pool.length*100);alert('Final Quiz: '+pct+'% '+(pct>=80?'Passed!':'Try again.'));if(pct>=80){state.done[key(12)]=true;state.xp+=25;save();}showTopic();return;}let w=pool[at],opts=shuffle([w,...activeWords.filter(x=>x.word!==w.word).slice(0,3)]);let ans=prompt(`Question ${at+1}/${pool.length}: What is the English word for ${w.lo}?\\n${opts.map(x=>x.word).join(' / ')}`);if(ans?.toLowerCase()===w.word.toLowerCase())score++;at++;next();}next();}
+function createSet(){let name=document.getElementById('setName').value.trim();if(!name)return;customSets.push({name,words:[],active:false});save();renderSets();}
+function renderSets(){let el=document.getElementById('sets');el.innerHTML=customSets.map((s,i)=>`<div class="card" style="margin:8px 0"><b>${esc(s.name)}</b> · ${s.words.length} words <button onclick="selectSet(${i})">Manage</button> <button onclick="useSet(${i})">Practice</button></div>`).join('');}
+function selectSet(i){let s=customSets[i];document.getElementById('setWords').innerHTML=`<h3>${esc(s.name)}</h3><div class="toolbar"><input id="cw" placeholder="English word"><input id="cl" placeholder="Lao meaning"><input id="ce" placeholder="Emoji" maxlength="4"><button onclick="addCustomWord(${i})">Add word</button></div>${s.words.map(w=>w.word+' — '+w.lo).join('<br>')}`;}
+function addCustomWord(i){let word=document.getElementById('cw').value.trim(),lo=document.getElementById('cl').value.trim(),emoji=document.getElementById('ce').value.trim()||'📝';if(!word||!lo)return;customSets[i].words.push({word,lo,emoji,ipa:'',example:`I can say ${word}.`,translation:''});save();selectSet(i);}
+function useSet(i){customSets.forEach(s=>s.active=false);customSets[i].active=true;save();alert('Custom set selected. Open a category and choose an activity to practise your words.');}
+function exportData(){let blob=new Blob([JSON.stringify({state,customSets},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='duck-english-student-data.json';a.click();URL.revokeObjectURL(a.href);}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);state=d.state||d;customSets=d.customSets||customSets;save();alert('Student data imported.');renderTopics();}catch{alert('Invalid backup file.');}};r.readAsText(f);}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));showOnly(b.dataset.page);if(b.dataset.page==='custom')renderSets();if(b.dataset.page==='progress')renderProgress();});
+function renderProgress(){document.getElementById('progressData').innerHTML=`<div class="card"><b>${state.xp||0}</b><div class="small">XP</div></div><div class="card"><b>${Object.keys(state.done).length}</b><div class="small">Stages passed</div></div><div class="card"><b>${Object.keys(state.scores||{}).length}</b><div class="small">Pronunciation attempts</div></div>`;}
+function startFinalQuiz(){if(!finalUnlocked())return;const pool=activeWords.slice(0,10);let i=0,score=0;function ask(){if(i===pool.length){let pct=Math.round(score/pool.length*100);alert(`Final quiz ${pct}%. ${pct>=80?'Passed!':'Not passed yet.'}`);if(pct>=80){state.done[key(12)]=true;state.xp+=25;save();}showTopic();return;}let w=pool[i++],opts=shuffle([w,...activeWords.filter(x=>x.word!==w.word).slice(0,3)]);let choice=prompt(`Question ${i}/${pool.length}: Which English word means ${w.lo}? Options: ${opts.map(x=>x.word).join(', ')}`);if(choice?.toLowerCase()===w.word.toLowerCase())score++;ask();}ask();}
+topics.forEach((t,i)=>{if(vocab[t[0]])return;});
+renderTopics();
+</script></body></html>

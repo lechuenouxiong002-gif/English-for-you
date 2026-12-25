@@ -1,59 +1,40 @@
-# DUCK ENGLISH PRACTICE
+# DUCK ENGLISH PRACTICE v2
 
-A mobile-friendly static website trial for Duck English Class.
+Mobile-first vocabulary practice for Duck English Class.
 
-## Current navigation rules
+## Included in this build
+- All 24 category tiles are always open.
+- Fully populated starter vocabulary banks: Animals, Family, Colors (25 words each).
+- 12 activity interfaces and exercise mechanics, grouped 4 + 5 + 3.
+- Group thresholds: Group 1 requires 2/4; Group 2 requires 2/5; Group 3 requires 1/3.
+- Final Quiz unlocks after all group thresholds and requires 80%.
+- Look & Learn and Listen & Repeat with word navigation, IPA/meaning/example, and browser text-to-speech.
+- Record & Compare: microphone recording, playback, and Azure Speech pronunciation assessment integration.
+- My Own Vocabulary, local progress, XP, and JSON export/import.
 
-- All 24 vocabulary categories are always open. Students may choose any category in any order.
-- Inside each category, only Stage 1 (Look & Learn) and Stage 2 (Listen & Repeat) are available in this trial build.
-- Stages 3–12 are shown as locked previews.
-- The prototype saves basic activity progress locally in the browser (`localStorage`).
-- The Record & Compare page currently checks microphone capture quality only. It does **not** calculate a pronunciation accuracy score. A validated phoneme-level assessment service and recorded reference audio are needed before showing a real score.
+## Important content scope
+This package currently contains complete 25-word banks for Animals, Family, and Colors. The other 21 category tiles are intentionally open, but their vocabulary banks must still be added. They will prompt the student to choose a populated category or create a custom set. Do not advertise 24 complete vocabulary banks yet.
 
-## Publish with GitHub Pages
+## GitHub Pages
+1. Upload `index.html` to the root of your GitHub repository.
+2. Settings → Pages → Deploy from a branch → `main` → `/(root)`.
+3. GitHub Pages serves the static frontend only.
 
-1. Create a new repository on GitHub (for example, `duck-english-practice`).
-2. Upload `index.html` and `README.md` to the repository root.
-3. Open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Select branch **main** and folder **/(root)**, then Save.
-6. Wait for GitHub Pages to publish the site. Open the URL shown in the Pages section.
+## Pronunciation scoring setup
+GitHub Pages cannot run Node.js routes. Deploy `server.js` separately to a Node.js hosting provider.
+1. Create an Azure AI Speech resource in a supported region.
+2. Deploy this folder's `server.js` and `package.json` to a Node.js host.
+3. Set backend environment variables: `SPEECH_KEY`, `SPEECH_REGION`, and `ALLOWED_ORIGIN`.
+4. The backend exposes `/api/speech-token`; it never sends the Azure subscription key to the browser.
+5. Edit `config.js` and set `window.SPEECH_API_BASE = "https://YOUR-BACKEND-HOST"` (replace with your real backend URL).
+6. Open the site over HTTPS and allow microphone access.
 
-## Run locally
+The app requests Azure Pronunciation Assessment with HundredMark grading and Phoneme granularity. A real score appears only when Azure returns a valid assessment. The app's browser TTS voice is a listening aid and may vary by device; for production, use recorded reference audio from a consistent speaker.
 
-Open `index.html` in a browser for basic browsing. Microphone recording requires a secure context such as HTTPS (GitHub Pages provides HTTPS) or localhost.
+## Local run
+- `npm install`
+- `npm start`
+- Open `http://localhost:3000`
 
-## Important development notes
-
-This is a front-end trial build, not a production learning platform yet. The Animals category now contains 25 lesson entries with picture emoji, English word, IPA, Lao meaning, example sentence, Lao translation, audio playback using browser speech synthesis, and previous/next navigation. Vocabulary for the other 23 categories, the complete interactive exercise engines, final quiz, student accounts, cloud sync, and real pronunciation assessment still need to be implemented.
-
-## Pronunciation assessment (Listen & Repeat)
-
-The Listen & Repeat lesson now includes:
-- Listen to the reference word using browser speech synthesis.
-- Speak into the microphone.
-- Receive an actual Azure Speech Pronunciation Assessment `AccuracyScore` from 0–100.
-- Retry as often as needed. The 75% target is shown as practice feedback.
-
-### Important: GitHub Pages alone cannot run the assessment backend
-
-The browser requests `/api/speech-token`. The included `server.js` keeps the Azure Speech key on the server and returns a short-lived token. Do not put `SPEECH_KEY` in `index.html` or commit a real key to GitHub.
-
-To enable real scores:
-1. Create an Azure AI Speech resource and enable the Speech service in a supported region.
-2. Deploy this project to a Node.js host that supports server routes (for example, a Node app host). GitHub Pages can host the static files, but it cannot run `server.js`.
-3. Set environment variables `SPEECH_KEY` and `SPEECH_REGION` in the hosting provider's dashboard.
-4. Serve the website and `/api/speech-token` from the same HTTPS origin, or configure a secure same-origin proxy.
-5. Test with a quiet room and a supported browser microphone.
-
-The score shown is the provider's phoneme-based word accuracy score, not a human-grade guarantee. Accent variation may affect results; if the service cannot hear a clear word, the app asks the learner to try again rather than inventing a percentage.
-
-## GitHub Pages trial mode
-
-On GitHub Pages, students can:
-- Open the available categories and the first two activities.
-- Study the Animals lesson words.
-- Listen to the word, record their own voice, stop, and play the recording.
-- Move between words without scrolling to the bottom of the page.
-
-The real pronunciation percentage is intentionally not fabricated. GitHub Pages is static hosting and cannot run the included `server.js` token endpoint. The **Check pronunciation score** button explains that the Node.js backend and Azure Speech credentials must be deployed/configured first. The recording and playback controls work on an HTTPS GitHub Pages URL when microphone permission is granted.
+## Privacy and student data
+Progress is stored locally in the student's browser. Use Export JSON to back up a student's progress before clearing browser data or changing devices. This build does not include teacher accounts or cloud synchronization.
