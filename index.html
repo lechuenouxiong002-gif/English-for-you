@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DUCK ENGLISH PRACTICE | Duck English Class</title>
+<style>
+:root{--blue:#287fc1;--navy:#17324d;--sky:#eaf5ff;--green:#238653;--mint:#e9f7ef;--gold:#e5a72e;--ink:#243447;--muted:#6b7b8d;--line:#e4ebf2;--bg:#f5f8fc;--white:#fff;--red:#c34e59}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button{font:inherit;cursor:pointer;border:0;border-radius:13px;padding:12px 16px;font-weight:700}
+button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--blue);color:white}.soft{background:#eef4fa;color:var(--navy)}.green{background:var(--green);color:white}.outline{background:white;border:1px solid var(--line);color:var(--navy)}
+.app{max-width:1080px;margin:auto;padding:20px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.brand{display:flex;gap:12px;align-items:center}.duck{width:48px;height:48px;border-radius:16px;background:#fff1c9;display:grid;place-items:center;font-size:28px}
+.brand h1{font-size:18px;margin:0;color:var(--navy)}.brand small{color:var(--muted)}
+.profile{background:white;border:1px solid var(--line);padding:9px 13px;border-radius:14px;font-weight:700}
+.hero{background:linear-gradient(120deg,#e6f3ff,#f2f8ff);border:1px solid #d8eafa;border-radius:22px;padding:22px;margin-bottom:18px}
+.hero h2{font-size:26px;margin:0 0 4px}.hero p{margin:0;color:#526b80}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.stat{background:#ffffffc9;border-radius:14px;padding:12px}.stat b{display:block;font-size:20px;color:var(--blue)}.stat span{font-size:12px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:1.3fr .7fr;gap:18px}.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 4px 18px #1d3a5708}
+h3{margin:0 0 12px;font-size:18px}.muted{color:var(--muted)}.journey{display:grid;gap:10px}
+.topic{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:15px;padding:13px;background:white}
+.topic.current{border:2px solid var(--blue);background:#f5faff}.topic.done{background:#f0faf4;border-color:#cdebd8}.topic.locked{opacity:.62;background:#f7f9fb}
+.num{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#edf3f9;font-weight:800}.topic.done .num{background:#d9f1e2;color:var(--green)}.topic.current .num{background:#dceeff;color:var(--blue)}
+.topic-info{flex:1}.topic-info b{display:block}.topic-info small{color:var(--muted)}.pill{font-size:11px;padding:5px 9px;border-radius:99px;background:#edf1f5;color:#58697a;font-weight:800}.pill.ok{background:#dcf4e5;color:#207346}.pill.now{background:#deefff;color:#176aa8}
+.progress{height:8px;background:#e9eff5;border-radius:99px;overflow:hidden;margin-top:7px}.progress i{display:block;height:100%;background:var(--blue);width:4%}
+.side-list{display:grid;gap:9px}.side-row{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0}.side-row:last-child{border:0}
+.hidden{display:none!important}.back{background:transparent;color:var(--blue);padding:4px 0;margin-bottom:12px}
+.topic-head{display:flex;align-items:center;gap:14px}.fruit-art{width:88px;height:88px;border-radius:20px;background:#fff4df;display:grid;place-items:center;font-size:48px}
+.activity-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.activity{border:1px solid var(--line);border-radius:14px;padding:13px;display:flex;align-items:center;gap:10px;background:white}
+.activity .ico{font-size:23px}.activity small{display:block;color:var(--muted)}.activity.selected{border-color:#7ab6e8;background:#f2f9ff}.activity.locked{opacity:.58;background:#f7f9fb;cursor:not-allowed}.activity.locked .ico{filter:grayscale(1)}.topic{cursor:pointer}.topic:hover{border-color:#9bc9ec;background:#f7fbff}.topic.locked{opacity:1;background:#fff}.topic.locked .pill{background:#e8f1fa;color:#28658f}.stage-note{font-size:12px;color:var(--muted);margin-top:3px}.topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.group{margin-top:16px}.group-head{display:flex;justify-content:space-between;align-items:center}.group-head b{font-size:14px}
+.wordcard{text-align:center;padding:18px 8px}.wordpic{font-size:90px;background:#fff5e4;width:180px;height:145px;margin:0 auto 10px;border-radius:22px;display:grid;place-items:center}
+.word{font-size:36px;font-weight:850;color:var(--navy);margin:0}.ipa{color:var(--muted);margin:4px 0 12px}
+.meaning{background:#f5f8fb;border-radius:14px;padding:12px;margin:12px 0;text-align:left}.recordbox{border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:14px}
+.record-actions{display:flex;gap:8px;flex-wrap:wrap}.record-actions button{flex:1;min-width:120px}
+.status{padding:10px 12px;background:#f3f7fb;border-radius:12px;color:var(--muted);font-size:13px;margin-top:10px}
+.notice{background:#fff8e8;border:1px solid #f3e2b7;border-radius:13px;padding:12px;color:#76591e;font-size:13px;margin-top:12px}
+.scorebox{background:#f3f7fb;border-radius:14px;padding:14px;margin-top:12px}.scorebig{font-size:26px;font-weight:850;color:var(--muted)}.meter{height:12px;background:#e8eef4;border-radius:99px;overflow:hidden;margin:8px 0}.meter i{display:block;height:100%;width:0%;background:#238653;transition:width .08s}.quality{padding:10px 12px;border-radius:12px;background:#f3f7fb;color:var(--muted);font-size:13px;margin-top:10px}.quality.good{background:#e9f7ef;color:#206b43}.quality.warn{background:#fff5df;color:#795b1e}.quality.bad{background:#fff0f0;color:#9d3b43}
+.footer{color:var(--muted);font-size:12px;text-align:center;margin:20px 0 6px}
+@media(max-width:760px){.app{padding:13px}.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.activity-grid,.topic-grid{grid-template-columns:1fr}.hero h2{font-size:22px}.top{align-items:flex-start}}
+
+
+.lesson-shell{max-width:760px;margin:8px auto 2px;text-align:left}
+.lesson-top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:12px;margin-bottom:7px}
+.lesson-progress{height:6px;background:#eaf0f5;border-radius:99px;overflow:hidden;margin-bottom:10px}
+.lesson-progress span{display:block;height:100%;background:var(--green);width:4%;transition:width .2s}
+.lesson-main{display:grid;grid-template-columns:104px minmax(0,1fr);gap:13px;align-items:center;margin:4px 0 10px}
+.lesson-picture{width:104px;height:104px;margin:0;border-radius:20px;background:#fff5e5;display:grid;place-items:center;font-size:58px}
+.lesson-word{font-size:clamp(32px,6vw,44px);font-weight:850;line-height:1.02;color:var(--navy);margin:0 0 5px}
+.lesson-ipa{font-size:15px;color:var(--muted);margin:0 0 8px}
+.lesson-speak{padding:8px 12px;font-size:13px;border-radius:11px}
+.lesson-details{display:grid;grid-template-columns:1fr 1.35fr;gap:8px;margin:8px 0}
+.lesson-meaning{background:#f3f7fa;border-radius:13px;padding:10px 12px;text-align:left;font-size:14px;margin:0;min-width:0}
+.lesson-meaning .lesson-translation{font-size:19px;font-weight:700;margin-top:3px}
+.lesson-example{background:#fff9e9;border:1px solid #f4e6c5;border-radius:13px;padding:10px 12px;text-align:left;font-size:14px;margin:0;min-width:0}
+.lesson-example .example-en{font-size:15px;font-weight:650;margin-top:3px}
+.lesson-example .example-lo{font-size:13px;margin-top:2px}
+.lesson-actions{display:flex;gap:8px;justify-content:stretch;flex-wrap:nowrap;margin-top:10px}
+.lesson-actions button{min-width:0;flex:1;padding:11px 8px;font-size:14px}
+.lesson-hint{font-size:11px;color:var(--muted);margin-top:7px;text-align:center}
+@media(max-width:600px){
+ .lesson-shell{margin-top:4px}
+ .lesson-main{grid-template-columns:88px minmax(0,1fr);gap:11px}
+ .lesson-picture{width:88px;height:88px;font-size:49px;border-radius:17px}
+ .lesson-word{font-size:34px}
+ .lesson-ipa{font-size:14px;margin-bottom:6px}
+ .lesson-speak{padding:7px 9px;font-size:12px}
+ .lesson-details{grid-template-columns:.85fr 1.15fr;gap:7px}
+ .lesson-meaning,.lesson-example{padding:9px;font-size:12px}
+ .lesson-meaning .lesson-translation{font-size:17px}
+ .lesson-example .example-en{font-size:13px}
+ .lesson-example .example-lo{font-size:11px}
+ .lesson-actions button{font-size:13px;padding:10px 5px}
+ .lesson-hint{font-size:10px}
+}
+@media(max-width:380px){
+ .lesson-main{grid-template-columns:76px minmax(0,1fr)}
+ .lesson-picture{width:76px;height:76px;font-size:43px}
+ .lesson-word{font-size:30px}
+ .lesson-details{grid-template-columns:1fr}
+}
+
+
+
+.assess-panel{margin:8px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.assess-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.assess-actions button{flex:1;min-width:120px;padding:10px 9px;font-size:13px}
+.assess-status{font-size:12px;color:var(--muted);margin-top:7px;min-height:18px}
+.assess-result{display:none;margin-top:9px;padding:10px;border-radius:12px;background:#eff8f2}
+.assess-score{font-size:28px;font-weight:850;color:var(--green)}
+.assess-feedback{font-size:13px;margin-top:3px}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><div class="duck">🦆</div><div><h1>DUCK ENGLISH PRACTICE</h1><small>Learn • Play • Remember</small></div></div>
+    <div class="profile">👤 Student <span class="muted">⌄</span></div>
+  </header>
+
+  <section id="home">
+    <div class="hero">
+      <h2>Hello, Student! 👋</h2><p>Your English vocabulary journey starts here. Keep learning!</p>
+      <div class="stats">
+        <div class="stat"><b id="xp">120 XP</b><span>Total points</span></div>
+        <div class="stat"><b>1 / 24</b><span>Topics completed</span></div>
+        <div class="stat"><b>Level 1</b><span>Beginner</span></div>
+      </div>
+    </div>
+    <div class="layout">
+      <section class="panel"><h3>🗺️ Vocabulary Journey</h3><div class="muted" style="font-size:13px;margin-bottom:12px">Choose any vocabulary category freely. Categories are never locked; only practice stages inside each category are unlocked step by step.</div><div id="journey" class="journey"></div></section>
+      <aside class="panel"><h3>📊 My Learning</h3><div class="side-list">
+        <div class="side-row"><span>Current topic</span><b id="currentTopic">Animals</b></div>
+        <div class="side-row"><span>Activities passed</span><b id="passedCount">0 / 5</b></div>
+        <div class="side-row"><span>Pronunciation pass</span><b>75%</b></div>
+        <div class="side-row"><span>Final quiz pass</span><b>80%</b></div>
+      </div><div class="notice">Trial build: all 24 categories are open. Only Stage 1 and Stage 2 can be entered. Progress is saved in this browser on this device.</div></aside>
+    </div>
+  </section>
+
+  <section id="topicPage" class="panel hidden">
+    <button class="back" onclick="showHome()">← Back to journey</button>
+    <div class="topic-head"><div class="fruit-art" id="topicEmoji">🐶</div><div><div class="muted" id="topicNo">TOPIC 01</div><h2 id="topicTitle" style="margin:2px 0">Animals</h2><div class="muted" id="topicMeta">Vocabulary collection • 12 learning stages</div></div></div>
+    <div class="notice"><b>Free category access:</b> You can open every vocabulary category at any time. For this trial version, only Stage 1 and Stage 2 are available. Stages 3–12 show as locked previews.</div>
+    <div id="activityGroups"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="primary" id="finalBtn" disabled title="Available in the next development phase">🔒 Final Quiz (coming later)</button><button class="outline" onclick="openWord()">📖 Preview vocabulary</button></div>
+  </section>
+
+  <section id="activityPage" class="panel hidden">
+    <button class="back" onclick="showTopic()">← Back to activities</button>
+    <div class="muted" id="activityGroupLabel">GROUP 1 · LEARN</div><h2 id="activityTitle">Look & Learn</h2>
+    <div id="activityBody"></div>
+    <div style="display:flex;gap:10px;margin-top:18px"><button class="outline" onclick="showTopic()">Back</button><button class="green" id="completeActivity" onclick="completeCurrentActivity()">Mark activity complete ✓</button></div>
+  </section>
+
+  <section id="pronPage" class="panel hidden">
+    <button class="back" onclick="showTopic()">← Back to activities</button>
+    <div class="muted">ACTIVITY 03 · RECORD & COMPARE</div>
+    <h2>Practice your pronunciation</h2>
+    <div class="wordcard">
+      <div class="wordpic" id="pronEmoji">🍎</div><p class="word" id="pronWord">Apple</p><div class="ipa" id="pronIPA">/ˈæp.əl/</div>
+      <button class="soft" onclick="speakTarget()">🔊 Listen to standard pronunciation</button>
+    </div>
+    <div class="recordbox">
+      <h3>🎙️ Your recording</h3>
+      <div class="muted" style="font-size:13px;margin-bottom:10px">Use a quiet room. Keep the phone about 15–20 cm from your mouth. Say the word naturally once, then stop.</div>
+      <label for="accentChoice" class="muted" style="font-size:13px">Reference accent</label>
+      <select id="accentChoice" onchange="speakTarget()" style="width:100%;padding:11px;border:1px solid var(--line);border-radius:12px;margin:5px 0 12px;background:white">
+        <option value="en-US">American English</option><option value="en-GB">British English</option>
+      </select>
+      <div class="record-actions"><button class="green" id="recordBtn" onclick="startRecording()">● Record</button><button class="outline" id="stopBtn" onclick="stopRecording()" disabled>■ Stop</button><button class="soft" id="playBtn" onclick="playRecording()" disabled>▶ Play my voice</button></div>
+      <div class="muted" style="font-size:12px;margin-top:12px">Microphone input level</div>
+      <div class="meter"><i id="micMeter"></i></div>
+      <div class="status" id="recordStatus" role="status">Ready. Allow microphone access when your browser asks.</div>
+      <div id="recordQuality" class="quality">Recording quality check will appear here.</div>
+      <audio id="audioPlayback" controls class="hidden" style="width:100%;margin-top:12px"></audio>
+    </div>
+    <div class="scorebox"><div class="muted">Pronunciation assessment</div><div class="scorebig">Waiting for assessment engine</div><div class="muted" style="font-size:12px">Passing target: 75% · Unlimited attempts · No penalty for accent variation</div></div>
+    <div class="notice"><b>Accuracy first:</b> the website now checks whether the microphone captured a clear, long-enough recording. It does not pretend that microphone volume is pronunciation accuracy. A real pronunciation score will only appear after connecting a validated phoneme-level assessment engine with reference audio.</div>
+  </section>
+
+  <section id="quizPage" class="panel hidden">
+    <button class="back" onclick="showTopic()">← Back to topic</button><div class="muted">FINAL QUIZ</div><h2>Topic completion check</h2>
+    <p>This prototype uses a sample question. The full version will draw questions from the topic's vocabulary.</p>
+    <div class="meaning"><b>Which word means “ໝາກແອັບເປິ້ນ”?</b></div>
+    <div style="display:grid;gap:8px"><button class="outline" onclick="answerQuiz(false)">Banana</button><button class="outline" onclick="answerQuiz(true)">Apple</button><button class="outline" onclick="answerQuiz(false)">Orange</button></div>
+    <div id="quizResult" class="status">Choose one answer.</div>
+  </section>
+
+  <section id="wordPage" class="panel hidden">
+    <button class="back" onclick="showTopic()">← Back to topic</button><h2>Vocabulary preview</h2>
+    <div class="wordcard"><div class="wordpic">🍎</div><p class="word">Apple</p><div class="ipa">/ˈæp.əl/</div><div class="meaning"><b>Lao meaning</b><br>ໝາກແອັບເປິ້ນ<br><br><b>Example</b><br>I eat an apple.</div><button class="soft" onclick="speakTarget()">🔊 Listen</button></div>
+  </section>
+
+  <div class="footer">DUCK ENGLISH CLASS · DUCK ENGLISH PRACTICE · GitHub Pages trial build</div>
+</div>
+<script src="https://aka.ms/csspeech/jsbrowserpackageraw"></script>
+<script>
+const topics=[
+ ["Animals","🐶"],["Fruits","🍎"],["Vegetables","🥕"],["Colors","🎨"],["Numbers","🔢"],["Family","👨‍👩‍👧"],["Body Parts","🖐️"],["Food & Drinks","🥛"],["School","🎒"],["Classroom Objects","✏️"],["Clothes","👕"],["House","🏠"],["Jobs","👩‍⚕️"],["Transportation","🚌"],["Weather","🌦️"],["Nature","🌳"],["Sports","⚽"],["Daily Activities","⏰"],["Feelings","😊"],["Places","🏞️"],["Shapes","🔺"],["Insects","🦋"],["Adjectives","🌈"],["Action Verbs","🏃"]
+];
+const groups=[
+ {name:"Group 1 · Learning",need:2,items:[["Look & Learn","📖","Learn the picture, word, IPA, Lao meaning and example."],["Listen & Repeat","🎧","Listen to the standard audio and repeat at your own pace."],["Record & Compare","🎙️","Record your voice, replay it, and compare with the reference. Passing target: 75%."],["Picture Recognition","🖼️","Choose the correct word for the picture."]]},
+ {name:"Group 2 · Practice",need:2,items:[["Word Quiz","❓","Choose the correct meaning or word."],["Word Puzzle","🧩","Arrange letters to spell the word."],["Matching Game","🔗","Match pictures, English words and meanings."],["Word Hunt","🔎","Find vocabulary hidden in a letter grid."],["Missing Letters","🔤","Complete words with missing letters."]]},
+ {name:"Group 3 · Mastery",need:1,items:[["Memory Challenge","🧠","Recall and type the word without seeing it first."],["Make a Sentence","✍️","Use the vocabulary word in your own sentence."],["Real Life Challenge","💬","Answer a practical question using the new vocabulary."]]}
+];
+let current=0, selectedActivity=null, recording=null, chunks=[], audioUrl=null;
+let state=JSON.parse(localStorage.getItem("duckDemoState")||'{"completedTopics":[],"activities":{},"xp":0}');
+if(!state.activities) state.activities={};
+if(!Array.isArray(state.completedTopics)) state.completedTopics=[];
+if(typeof state.xp!=="number") state.xp=0;
+function save(){try{localStorage.setItem("duckDemoState",JSON.stringify(state))}catch(e){}}
+function isUnlocked(i){return true;} // Every vocabulary category is always available.
+function renderJourney(){
+ const el=document.getElementById("journey");el.innerHTML="";
+ topics.forEach((t,i)=>{
+   let div=document.createElement("div");
+   div.className="topic";
+   div.setAttribute("role","button");
+   div.setAttribute("tabindex","0");
+   div.innerHTML=`<div class="num">${String(i+1).padStart(2,"0")}</div><div class="topic-info"><b>${t[1]} ${t[0]}</b><small>Open category · Choose your own learning pace</small></div><span class="pill now">Open</span>`;
+   const go=()=>{current=i;showTopic()};
+   div.onclick=go;
+   div.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}};
+   el.appendChild(div);
+ });
+ document.getElementById("currentTopic").textContent="Choose any category";
+ document.getElementById("xp").textContent=state.xp+" XP";
+}
+function hideAll(){["home","topicPage","activityPage","pronPage","quizPage","wordPage"].forEach(id=>document.getElementById(id).classList.add("hidden"))}
+function showHome(){hideAll();document.getElementById("home").classList.remove("hidden");renderJourney()}
+function showTopic(){hideAll();document.getElementById("topicPage").classList.remove("hidden");renderTopic()}
+function renderTopic(){
+ const t=topics[current];
+ document.getElementById("topicEmoji").textContent=t[1];
+ document.getElementById("topicTitle").textContent=t[0];
+ document.getElementById("topicNo").textContent="CATEGORY "+String(current+1).padStart(2,"0");
+ document.getElementById("topicMeta").textContent="12 practice stages · Category access always open";
+ document.getElementById("passedCount").textContent=getDone()+"/12";
+ let wrap=document.getElementById("activityGroups");wrap.innerHTML="";
+ let idx=0;
+ groups.forEach((g,gi)=>{
+   let sec=document.createElement("div");sec.className="group";
+   sec.innerHTML=`<div class="group-head"><b>${g.name}</b><span class="pill">${g.items.length} stages</span></div><div class="activity-grid"></div>`;
+   let grid=sec.querySelector(".activity-grid");
+   g.items.forEach((a,j)=>{
+     const number=idx+1, available=number<=2, done=isDone(gi,j);
+     let card=document.createElement("div");
+     card.className="activity "+(done?"selected ":"")+(available?"":"locked");
+     card.setAttribute("aria-disabled",available?"false":"true");
+     card.innerHTML=`<span class="ico">${available?a[1]:"🔒"}</span><div><b>${String(number).padStart(2,"0")}. ${a[0]}</b><small>${done?"Completed · Replay anytime":available?"Available in trial version":"Locked · Coming in the next stage"}</small></div>`;
+     if(available) card.onclick=()=>openActivity(gi,j,a);
+     grid.appendChild(card);idx++;
+   });
+   wrap.appendChild(sec);
+ });
+ document.getElementById("finalBtn").disabled=true;
+ document.getElementById("finalBtn").textContent="🔒 Final Quiz · Coming in a later version";
+}
+function key(gi,j){return current+"-"+gi+"-"+j}
+function isDone(gi,j){return !!state.activities[key(gi,j)]}
+function getDone(){return groups.reduce((n,g,gi)=>n+g.items.filter((_,j)=>isDone(gi,j)).length,0)}
+
+const vocabularyByTopic = {
+  "Animals": [{"word": "Dog", "ipa": "/dɔːɡ/", "lo": "ໝາ", "emoji": "🐶", "example": "The dog is friendly.", "translation": "ໝາໂຕນີ້ເປັນມິດ."}, {"word": "Cat", "ipa": "/kæt/", "lo": "ແມວ", "emoji": "🐱", "example": "The cat is sleeping.", "translation": "ແມວກຳລັງນອນ."}, {"word": "Bird", "ipa": "/bɜːrd/", "lo": "ນົກ", "emoji": "🐦", "example": "A bird can fly.", "translation": "ນົກສາມາດບິນໄດ້."}, {"word": "Fish", "ipa": "/fɪʃ/", "lo": "ປາ", "emoji": "🐟", "example": "The fish swims in the water.", "translation": "ປາລອຍຢູ່ໃນນ້ຳ."}, {"word": "Cow", "ipa": "/kaʊ/", "lo": "ງົວ", "emoji": "🐄", "example": "The cow eats grass.", "translation": "ງົວກິນຫຍ້າ."}, {"word": "Horse", "ipa": "/hɔːrs/", "lo": "ມ້າ", "emoji": "🐎", "example": "The horse runs fast.", "translation": "ມ້າແລ່ນໄວ."}, {"word": "Pig", "ipa": "/pɪɡ/", "lo": "ໝູ", "emoji": "🐖", "example": "The pig is pink.", "translation": "ໝູມີສີບົວ."}, {"word": "Chicken", "ipa": "/ˈtʃɪk.ɪn/", "lo": "ໄກ່", "emoji": "🐓", "example": "The chicken lays eggs.", "translation": "ໄກ່ອອກໄຂ່."}, {"word": "Duck", "ipa": "/dʌk/", "lo": "ເປັດ", "emoji": "🦆", "example": "The duck can swim.", "translation": "ເປັດສາມາດລອຍນ້ຳໄດ້."}, {"word": "Sheep", "ipa": "/ʃiːp/", "lo": "ແກະ", "emoji": "🐑", "example": "The sheep has soft wool.", "translation": "ແກະມີຂົນອ່ອນນຸ້ມ."}, {"word": "Goat", "ipa": "/ɡoʊt/", "lo": "ແບ້", "emoji": "🐐", "example": "The goat is eating leaves.", "translation": "ແບ້ກຳລັງກິນໃບໄມ້."}, {"word": "Rabbit", "ipa": "/ˈræb.ɪt/", "lo": "ກະຕ່າຍ", "emoji": "🐰", "example": "The rabbit has long ears.", "translation": "ກະຕ່າຍມີຫູຍາວ."}, {"word": "Mouse", "ipa": "/maʊs/", "lo": "ໜູ", "emoji": "🐭", "example": "The mouse is small.", "translation": "ໜູໂຕນ້ອຍ."}, {"word": "Elephant", "ipa": "/ˈel.ɪ.fənt/", "lo": "ຊ້າງ", "emoji": "🐘", "example": "The elephant has a long trunk.", "translation": "ຊ້າງມີງວງຍາວ."}, {"word": "Lion", "ipa": "/ˈlaɪ.ən/", "lo": "ສິງໂຕ", "emoji": "🦁", "example": "The lion is strong.", "translation": "ສິງໂຕແຂງແຮງ."}, {"word": "Tiger", "ipa": "/ˈtaɪ.ɡər/", "lo": "ເສືອ", "emoji": "🐯", "example": "The tiger has stripes.", "translation": "ເສືອມີລາຍຂີດ."}, {"word": "Monkey", "ipa": "/ˈmʌŋ.ki/", "lo": "ລິງ", "emoji": "🐒", "example": "The monkey climbs trees.", "translation": "ລິງປີນຕົ້ນໄມ້."}, {"word": "Bear", "ipa": "/ber/", "lo": "ໝີ", "emoji": "🐻", "example": "The bear is looking for food.", "translation": "ໝີກຳລັງຊອກຫາອາຫານ."}, {"word": "Deer", "ipa": "/dɪr/", "lo": "ກວາງ", "emoji": "🦌", "example": "A deer runs through the forest.", "translation": "ກວາງແລ່ນຜ່ານປ່າ."}, {"word": "Fox", "ipa": "/fɑːks/", "lo": "ໝາຈອກ", "emoji": "🦊", "example": "The fox has a bushy tail.", "translation": "ໝາຈອກມີຫາງຟູ."}, {"word": "Wolf", "ipa": "/wʊlf/", "lo": "ໝາປ່າ", "emoji": "🐺", "example": "The wolf lives in the wild.", "translation": "ໝາປ່າອາໄສຢູ່ໃນທຳມະຊາດ."}, {"word": "Frog", "ipa": "/frɑːɡ/", "lo": "ກົບ", "emoji": "🐸", "example": "The frog jumps high.", "translation": "ກົບໂດດສູງ."}, {"word": "Snake", "ipa": "/sneɪk/", "lo": "ງູ", "emoji": "🐍", "example": "The snake is long.", "translation": "ງູມີລຳຕົວຍາວ."}, {"word": "Turtle", "ipa": "/ˈtɜːr.təl/", "lo": "ເຕົ່າ", "emoji": "🐢", "example": "The turtle moves slowly.", "translation": "ເຕົ່າເຄື່ອນທີ່ຊ້າ."}, {"word": "Butterfly", "ipa": "/ˈbʌt.ər.flaɪ/", "lo": "ຜີເສື້ອ", "emoji": "🦋", "example": "The butterfly has colorful wings.", "translation": "ຜີເສື້ອມີປີກຫຼາຍສີ."}]
+};
+function currentVocabulary(){
+ const title=topics[current][0];
+ return vocabularyByTopic[title] || [];
+}
+function speakLessonWord(){
+ const list=currentVocabulary();const item=list[lessonIndex];if(!item)return;
+ if(!("speechSynthesis" in window)){alert("Audio playback is not supported in this browser.");return;}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(item.word);
+ u.lang=document.getElementById("accentChoice")?.value||"en-US";u.rate=.82;speechSynthesis.speak(u);
+}
+let lessonIndex=0;
+
+let assessmentRecognizer=null;
+let assessmentBusy=false;
+
+let learnerRecorder=null, learnerMicStream=null, learnerAudioChunks=[], learnerAudioUrl=null;
+async function recordLearnerVoice(){
+ const status=document.getElementById("assessStatus");
+ const recordBtn=document.getElementById("recordVoiceBtn");
+ const stopBtn=document.getElementById("stopVoiceBtn");
+ const playBtn=document.getElementById("playVoiceBtn");
+ try{
+  if(!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder){
+   status.textContent="Microphone recording is not supported in this browser. Use Chrome on the HTTPS website.";
+   return;
+  }
+  learnerMicStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+  learnerAudioChunks=[];
+  const options={};
+  if(MediaRecorder.isTypeSupported("audio/webm;codecs=opus")) options.mimeType="audio/webm;codecs=opus";
+  learnerRecorder=new MediaRecorder(learnerMicStream,options);
+  learnerRecorder.ondataavailable=e=>{if(e.data.size)learnerAudioChunks.push(e.data)};
+  learnerRecorder.onstop=()=>{
+   const blob=new Blob(learnerAudioChunks,{type:learnerRecorder.mimeType||"audio/webm"});
+   if(learnerAudioUrl)URL.revokeObjectURL(learnerAudioUrl);
+   learnerAudioUrl=URL.createObjectURL(blob);
+   const audio=document.getElementById("learnerVoicePlayback");
+   audio.src=learnerAudioUrl;audio.classList.remove("hidden");
+   playBtn.disabled=false;
+   learnerMicStream?.getTracks().forEach(t=>t.stop());learnerMicStream=null;
+   recordBtn.disabled=false;stopBtn.disabled=true;
+   status.textContent="Recording saved. Press Play to hear your voice. A pronunciation score requires the connected assessment service.";
+  };
+  learnerRecorder.start(200);
+  recordBtn.disabled=true;stopBtn.disabled=false;playBtn.disabled=true;
+  status.textContent="Recording… say the word clearly, then press Stop.";
+ }catch(err){
+  learnerMicStream?.getTracks().forEach(t=>t.stop());learnerMicStream=null;
+  recordBtn.disabled=false;stopBtn.disabled=true;
+  status.textContent="Could not access microphone. Allow microphone permission and try again.";
+ }
+}
+function stopLearnerVoice(){
+ if(learnerRecorder&&learnerRecorder.state!=="inactive")learnerRecorder.stop();
+}
+function playLearnerVoice(){
+ const audio=document.getElementById("learnerVoicePlayback");
+ if(audio?.src)audio.play();
+}
+
+function assessmentMarkup(){
+ return `<div class="assess-panel">
+   <b>🎙️ Speak and practice</b>
+   <div class="muted" style="font-size:12px;margin-top:3px">Listen to the model, record your voice, and play it back. A real score appears after the assessment service is connected.</div>
+   <div class="assess-actions">
+    <button class="soft" onclick="speakLessonWord()">🔊 Listen</button>
+    <button class="green" id="recordVoiceBtn" onclick="recordLearnerVoice()">● Record</button>
+    <button class="outline" id="stopVoiceBtn" onclick="stopLearnerVoice()" disabled>■ Stop</button>
+    <button class="outline" id="playVoiceBtn" onclick="playLearnerVoice()" disabled>▶ Play</button>
+   </div>
+   <audio id="learnerVoicePlayback" class="hidden" controls style="width:100%;margin-top:8px"></audio>
+   <div class="assess-actions">
+    <button class="primary" id="assessBtn" onclick="startPronunciationAssessment()">Check pronunciation score</button>
+   </div>
+   <div id="assessStatus" class="assess-status">Ready when you are. Microphone access requires HTTPS.</div>
+   <div id="assessResult" class="assess-result">
+    <div class="assess-score" id="assessScore">--%</div>
+    <div class="assess-feedback" id="assessFeedback"></div>
+   </div>
+  </div>`;
+}
+async function startPronunciationAssessment(){
+ if(assessmentBusy)return;
+ const item=currentVocabulary()[lessonIndex];
+ const status=document.getElementById("assessStatus");
+ const btn=document.getElementById("assessBtn");
+ const result=document.getElementById("assessResult");
+ if(!item)return;
+ if(location.hostname.endsWith("github.io") || location.protocol==="file:"){
+  status.textContent="Trial mode: recording and playback work here, but GitHub Pages cannot run the scoring backend. Deploy server.js to a Node.js host and configure Azure Speech to enable real percentages.";
+  return;
+ }
+ if(!window.SpeechSDK){
+  status.textContent="Speech assessment library did not load. Check your internet connection and reload.";
+  return;
+ }
+ assessmentBusy=true;btn.disabled=true;result.style.display="none";
+ status.textContent="Connecting to pronunciation assessment…";
+ try{
+  const tokenResponse=await fetch("/api/speech-token",{method:"GET",cache:"no-store"});
+  if(!tokenResponse.ok)throw new Error(tokenResponse.status===404?"Assessment service is not connected yet. Deploy the included backend and add your Azure Speech credentials.":"Could not obtain a speech assessment token.");
+  const tokenData=await tokenResponse.json();
+  if(!tokenData.token||!tokenData.region)throw new Error("Speech service configuration is incomplete.");
+  const speechConfig=SpeechSDK.SpeechConfig.fromAuthorizationToken(tokenData.token,tokenData.region);
+  speechConfig.speechRecognitionLanguage="en-US";
+  const audioConfig=SpeechSDK.AudioConfig.fromDefaultMicrophoneInput();
+  const recognizer=new SpeechSDK.SpeechRecognizer(speechConfig,audioConfig);
+  const paConfig=new SpeechSDK.PronunciationAssessmentConfig(
+    item.word,
+    SpeechSDK.PronunciationAssessmentGradingSystem.HundredMark,
+    SpeechSDK.PronunciationAssessmentGranularity.Phoneme,
+    true
+  );
+  paConfig.phonemeAlphabet="IPA";
+  paConfig.enableMiscue=true;
+  paConfig.applyTo(recognizer);
+  assessmentRecognizer=recognizer;
+  status.textContent="🎙️ Listening… say: "+item.word;
+  recognizer.recognizeOnceAsync(resultObj=>{
+    try{
+      if(resultObj.reason===SpeechSDK.ResultReason.RecognizedSpeech){
+        const pa=SpeechSDK.PronunciationAssessmentResult.fromResult(resultObj);
+        const score=Number(pa.accuracyScore);
+        const scoreEl=document.getElementById("assessScore");
+        const feedback=document.getElementById("assessFeedback");
+        const panel=document.getElementById("assessResult");
+        if(Number.isFinite(score)){
+          scoreEl.textContent=Math.round(score)+"%";
+          feedback.textContent=score>=75?"Great work! Your pronunciation reached the 75% practice target.":"Keep practicing. Listen to the model and try again.";
+          panel.style.display="block";
+          status.textContent="Assessment complete. You can try again as many times as you like.";
+        }else{
+          status.textContent="The assessment did not return a reliable score. Please try again.";
+        }
+      }else if(resultObj.reason===SpeechSDK.ResultReason.NoMatch){
+        status.textContent="The system could not hear a clear word. Move closer to the microphone and try again.";
+      }else{
+        status.textContent="The assessment could not finish. Please try again.";
+      }
+    }catch(e){status.textContent="Could not read the assessment result. Please try again.";}
+    finally{
+      recognizer.close();assessmentRecognizer=null;assessmentBusy=false;btn.disabled=false;
+    }
+  },err=>{
+    status.textContent="Microphone or assessment error: "+String(err).slice(0,180);
+    recognizer.close();assessmentRecognizer=null;assessmentBusy=false;btn.disabled=false;
+  });
+ }catch(e){
+  status.textContent=e.message||"Assessment service unavailable.";
+  assessmentBusy=false;btn.disabled=false;
+ }
+}
+
+function renderLesson(){
+ const list=currentVocabulary(), item=list[lessonIndex];
+ const body=document.getElementById("activityBody");
+ if(!list.length){
+  body.innerHTML=`<div class="wordcard"><div class="wordpic">${topics[current][1]}</div><p class="word">${topics[current][0]}</p><div class="meaning">The vocabulary list for this category is being prepared. The category remains open and is not locked.</div></div>`;
+  document.getElementById("completeActivity").disabled=true;
+  return;
+ }
+ document.getElementById("completeActivity").disabled=(lessonIndex!==list.length-1);
+ const pct=Math.round(((lessonIndex+1)/list.length)*100);
+ body.innerHTML=`
+ <div class="lesson-shell">
+  <div class="lesson-top"><span>WORD ${lessonIndex+1} OF ${list.length}</span><span>${pct}% completed</span></div>
+  <div class="lesson-progress"><span style="width:${pct}%"></span></div>
+  <div class="lesson-main">
+   <div class="lesson-picture" role="img" aria-label="${item.word}">${item.emoji}</div>
+   <div class="lesson-wordbox">
+    <div class="lesson-word">${item.word}</div>
+    <div class="lesson-ipa">${item.ipa}</div>
+    <button class="soft lesson-speak" onclick="speakLessonWord()">🔊 Listen</button>
+   </div>
+  </div>
+  ${selectedActivity && selectedActivity.gi===0 && selectedActivity.j===1 ? assessmentMarkup() : ""}
+  <div class="lesson-details">
+   <div class="lesson-meaning"><b>Lao Meaning</b><div class="lesson-translation">${item.lo}</div></div>
+   <div class="lesson-example"><b>Example</b><div class="example-en">${item.example}</div><div class="muted example-lo">${item.translation}</div></div>
+  </div>
+  <div class="lesson-actions">
+   <button class="outline" onclick="previousLessonWord()" ${lessonIndex===0?"disabled":""}>← Back</button>
+   <button class="primary" onclick="nextLessonWord()">${lessonIndex===list.length-1?"Finish":"Next →"}</button>
+  </div>
+ </div>`;
+}
+function nextLessonWord(){
+ const list=currentVocabulary();if(lessonIndex<list.length-1){lessonIndex++;renderLesson();window.scrollTo({top:0,behavior:"smooth"});}
+ else{document.getElementById("activityBody").insertAdjacentHTML("beforeend",'<div class="notice" style="margin-top:16px">🎉 You have reviewed all 25 Animals vocabulary words. Press “Mark activity complete” to save your progress.</div>');}
+}
+function previousLessonWord(){if(lessonIndex>0){lessonIndex--;renderLesson();window.scrollTo({top:0,behavior:"smooth"});}}
+function openActivity(gi,j,a){
+ const globalIndex=groups.slice(0,gi).reduce((n,g)=>n+g.items.length,0)+j+1;
+ if(globalIndex>2)return;
+ selectedActivity={gi,j,a};
+ lessonIndex=0;
+ hideAll();
+ document.getElementById("activityPage").classList.remove("hidden");
+ document.getElementById("activityGroupLabel").textContent=groups[gi].name.toUpperCase();
+ document.getElementById("activityTitle").textContent=a[0];
+ renderLesson();
+ document.getElementById("completeActivity").textContent=isDone(gi,j)?"Completed ✓":"Finish all words to complete ✓";
+}
+function completeCurrentActivity(){if(!selectedActivity)return;let {gi,j}=selectedActivity;if(!isDone(gi,j)){state.activities[key(gi,j)]=true;state.xp+=10;save()}showTopic()}
+function openPron(){hideAll();document.getElementById("pronPage").classList.remove("hidden");document.getElementById("pronWord").textContent=current===1?"Apple":topics[current][0];document.getElementById("pronEmoji").textContent=current===1?"🍎":topics[current][1];document.getElementById("pronIPA").textContent=current===1?"/ˈæp.əl/":"Reference pronunciation to be added"}
+function speakTarget(){let word=document.getElementById("pronWord")?.textContent||"Apple";if("speechSynthesis"in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(word);u.lang=document.getElementById("accentChoice")?.value||"en-US";u.rate=.82;speechSynthesis.speak(u)}else alert("Speech playback is not supported in this browser.")}
+let audioContext=null, analyser=null, meterFrame=null, recordingStartedAt=0, maxMicLevel=0, sumMicLevel=0, micSamples=0, micStream=null;
+function setQuality(message,kind=""){let q=document.getElementById("recordQuality");q.className="quality "+kind;q.textContent=message}
+function monitorMic(){
+ if(!analyser)return;
+ const data=new Uint8Array(analyser.fftSize);analyser.getByteTimeDomainData(data);
+ let sum=0;for(let i=0;i<data.length;i++){let v=(data[i]-128)/128;sum+=v*v}
+ let rms=Math.sqrt(sum/data.length);let level=Math.min(100,Math.round(rms*300));
+ document.getElementById("micMeter").style.width=level+"%";
+ maxMicLevel=Math.max(maxMicLevel,rms);sumMicLevel+=rms;micSamples++;
+ meterFrame=requestAnimationFrame(monitorMic);
+}
+async function startRecording(){
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){document.getElementById("recordStatus").textContent="Recording is not supported. Open this page in an up-to-date browser using HTTPS.";setQuality("Recording needs a supported browser and a secure HTTPS page.","bad");return}
+ try{
+  micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}});
+  chunks=[];maxMicLevel=0;sumMicLevel=0;micSamples=0;recordingStartedAt=Date.now();
+  audioContext=new (window.AudioContext||window.webkitAudioContext)();
+  const source=audioContext.createMediaStreamSource(micStream);analyser=audioContext.createAnalyser();analyser.fftSize=2048;source.connect(analyser);
+  monitorMic();
+  let options={};if(MediaRecorder.isTypeSupported("audio/webm;codecs=opus"))options.mimeType="audio/webm;codecs=opus";
+  recording=new MediaRecorder(micStream,options);
+  recording.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  recording.onstop=async()=>{
+   let duration=(Date.now()-recordingStartedAt)/1000;
+   let avg=micSamples?sumMicLevel/micSamples:0;
+   let blob=new Blob(chunks,{type:recording.mimeType||"audio/webm"});
+   if(audioUrl)URL.revokeObjectURL(audioUrl);
+   audioUrl=URL.createObjectURL(blob);
+   let audio=document.getElementById("audioPlayback");audio.src=audioUrl;audio.classList.remove("hidden");
+   document.getElementById("playBtn").disabled=false;
+   if(meterFrame)cancelAnimationFrame(meterFrame);meterFrame=null;
+   micStream?.getTracks().forEach(t=>t.stop());micStream=null;
+   if(audioContext){await audioContext.close();audioContext=null}analyser=null;
+   document.getElementById("micMeter").style.width=Math.min(100,Math.round(maxMicLevel*300))+"%";
+   if(duration<0.45){setQuality("Recording is too short. Please record again and hold the word naturally for about 1–3 seconds.","warn");document.getElementById("recordStatus").textContent="Audio saved, but it may be too short to assess."}
+   else if(maxMicLevel<0.012||avg<0.0025){setQuality("The microphone captured a very quiet signal. Move closer, check microphone permission/input, and try again.","bad");document.getElementById("recordStatus").textContent="Audio saved, but the voice level is too low."}
+   else if(maxMicLevel>0.75){setQuality("The signal may be clipping or distorted. Move the phone a little farther away and record again.","warn");document.getElementById("recordStatus").textContent="Audio saved. Check the playback for distortion."}
+   else{setQuality("Good audio capture detected. Listen to your recording before assessment.","good");document.getElementById("recordStatus").textContent="Recording saved successfully. You can replay it or record again."}
+  };
+  recording.start(200);
+  document.getElementById("recordBtn").disabled=true;document.getElementById("stopBtn").disabled=false;document.getElementById("playBtn").disabled=true;
+  document.getElementById("recordStatus").textContent="Recording… speak now. Press Stop when finished.";
+  setQuality("Listening to microphone input…","good");
+ }catch(e){
+  document.getElementById("recordStatus").textContent="Microphone unavailable. Check browser permission, device settings, and use HTTPS.";
+  setQuality("Could not access the microphone. Allow microphone access for this website and try again.","bad");
+ }
+}
+function stopRecording(){
+ if(recording&&recording.state!=="inactive"){recording.stop();document.getElementById("recordBtn").disabled=false;document.getElementById("stopBtn").disabled=true}
+}
+function playRecording(){document.getElementById("audioPlayback").play()}
+function openQuiz(){hideAll();document.getElementById("quizPage").classList.remove("hidden");document.getElementById("quizResult").textContent="Choose one answer."}
+function answerQuiz(correct){let r=document.getElementById("quizResult");if(correct){if(!state.completedTopics.includes(current)){state.completedTopics.push(current);state.xp+=50;save()}r.textContent="Correct! Demo quiz passed. This topic is now completed and the next topic is unlocked.";r.style.color="green";document.getElementById("finalBtn").textContent="✓ Topic completed";document.getElementById("finalBtn").disabled=true;renderJourney()}else{r.textContent="Not quite. Review the word and try again.";r.style.color="#b34b52"}}
+function openWord(){hideAll();document.getElementById("wordPage").classList.remove("hidden")}
+renderJourney();
+</script>
+</body>
+</html>
